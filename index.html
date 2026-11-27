@@ -112,6 +112,7 @@
         shortName: "Mbarep",
         tagline: "AUDIO | TARUB | DEKORASI | RIGGING | LIGHTING",
         logoInitials: "ME",
+        logoUrl: "assets/logo/mbarep-logo.jpg.jfif",
         // Nomor WhatsApp Resmi Mbarep Entertainment (+62 813-2715-3153)
         whatsappNumber: "6281327153153",
         displayPhone: "+62 813-2715-3153",
@@ -574,29 +575,8 @@
     <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-15 py-2 flex items-center justify-between gap-3">
       <!-- Business Identity with Custom Vector Emblem Matching Uploaded Logo -->
       <button onclick="navigateTo('beranda')" class="flex items-center gap-2.5 text-left min-w-0 group">
-        <div class="w-11 h-10 rounded-xl bg-brand-dark border border-amber-400/40 flex items-center justify-center shrink-0 shadow-sm group-hover:border-amber-400 transition-colors p-1" id="header-logo">
-          <!-- Custom SVG Emblem: Gold Tent Canopy + Speaker + Audio Wave -->
-          <svg viewBox="0 0 120 85" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="mbarepGold" x1="0" y1="0" x2="120" y2="85" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#F7D774"/>
-                <stop offset="50%" stop-color="#D4A024"/>
-                <stop offset="100%" stop-color="#9E6F0E"/>
-              </linearGradient>
-            </defs>
-            <!-- Tent Canopy Drapes -->
-            <path d="M60 6 C46 22, 24 28, 6 26 C22 33, 44 31, 60 15 Z" fill="url(#mbarepGold)"/>
-            <path d="M60 15 C46 28, 28 34, 14 34 C29 39, 47 36, 60 22 Z" fill="url(#mbarepGold)"/>
-            <path d="M60 6 C74 22, 96 28, 114 26 C98 33, 76 31, 60 15 Z" fill="url(#mbarepGold)"/>
-            <path d="M60 15 C74 28, 92 34, 106 34 C91 39, 73 36, 60 22 Z" fill="url(#mbarepGold)"/>
-            <!-- Speaker Circle Left -->
-            <circle cx="24" cy="56" r="14" stroke="url(#mbarepGold)" stroke-width="3"/>
-            <circle cx="24" cy="56" r="8" stroke="#FFFFFF" stroke-width="2"/>
-            <circle cx="24" cy="56" r="3.5" fill="url(#mbarepGold)"/>
-            <!-- Bold M & Audio Pulse -->
-            <path d="M44 68 V44 L55 58 L66 44 V68" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M73 58 H81 L86 46 L92 70 L98 51 L103 61 H114" stroke="url(#mbarepGold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+        <div class="w-12 h-12 rounded-xl bg-brand-dark border border-amber-400/40 flex items-center justify-center shrink-0 shadow-sm group-hover:border-amber-400 transition-colors p-1" id="header-logo">
+          <img id="header-logo-image" src="assets/logo/mbarep-logo.jpg.jfif" alt="Logo Mbarep Entertainment" class="w-full h-full object-contain rounded-lg" />
         </div>
         <div class="min-w-0">
           <h1 class="font-bold text-sm sm:text-base text-white tracking-wide truncate leading-tight" id="header-business-name">
@@ -1532,6 +1512,8 @@
       // Apply centralized config to DOM
       document.getElementById("header-business-name").textContent = SITE_CONFIG.business.name;
       document.getElementById("header-tagline").textContent = SITE_CONFIG.business.tagline;
+      const headerLogoImg = document.getElementById("header-logo-image");
+      if (headerLogoImg && SITE_CONFIG.business.logoUrl) { headerLogoImg.src = SITE_CONFIG.business.logoUrl; headerLogoImg.alt = "Logo " + SITE_CONFIG.business.name; }
       document.getElementById("hero-badge").textContent = SITE_CONFIG.hero.badge;
       document.getElementById("hero-headline").textContent = SITE_CONFIG.hero.headline;
       document.getElementById("hero-subheadline").textContent = SITE_CONFIG.hero.subheadline;
