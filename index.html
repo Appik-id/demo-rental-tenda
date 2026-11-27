@@ -1,0 +1,2827 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Mbarep Entertainment — Audio, Tarub, Dekorasi, Rigging & Lighting | Demo by appik.</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+          colors: {
+            brand: {
+              primary: '#141414',    // Onyx Black (Sesuai Background Logo)
+              dark: '#090909',       // Deep Pitch Black
+              light: '#FBF5E6',      // Soft Champagne Gold Tint
+              gold: '#C89216',       // Royal Metallic Gold (Sesuai Aksen Tenda & Audio Logo)
+              goldLight: '#FDF6E2',  // Warm Gold Highlight
+              ivory: '#FAF9F6',      // Clean Luxury Off-White
+              ink: '#18181B',
+            }
+          },
+          boxShadow: {
+            'soft': '0 4px 20px -2px rgba(20, 20, 20, 0.12)',
+            'nav': '0 -4px 20px rgba(0, 0, 0, 0.08)',
+            'card': '0 2px 12px rgba(20, 20, 20, 0.05)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Custom scrollbar hiding for horizontal chips & clean mobile feel */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Smooth tab & page view animation */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-view {
+      animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Bottom sheet slide up animation */
+    @keyframes sheetUp {
+      from {
+        transform: translateY(100%);
+      }
+      to {
+        transform: translateY(0);
+      }
+    }
+    .animate-sheet {
+      animation: sheetUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Safe area padding for modern Android/iOS bottom bars */
+    .pb-safe {
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 5rem);
+    }
+    @media (min-width: 1024px) {
+      .pb-safe {
+        padding-bottom: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body class="bg-brand-ivory text-brand-ink font-sans antialiased overflow-x-hidden selection:bg-brand-primary selection:text-white">
+
+  <!-- =====================================================================
+       CENTRALIZED CONFIGURATION & DEMO DATA (MUDAH DIUBAH DALAM 1 TEMPAT)
+  ====================================================================== -->
+  <script>
+    /**
+     * KONFIGURASI UTAMA WEBSITE RENTAL TENDA & PERLENGKAPAN HAJATAN
+     * Pemilik usaha dapat mengubah nama usaha, logo, nomor WhatsApp, alamat,
+     * daftar produk, paket, dan foto melalui objek SITE_CONFIG di bawah ini.
+     */
+    const SITE_CONFIG = {
+      isDemoMode: true,
+      demoLabel: "DEMO WEBSITE",
+      business: {
+        name: "Mbarep Entertainment",
+        shortName: "Mbarep",
+        tagline: "AUDIO | TARUB | DEKORASI | RIGGING | LIGHTING",
+        logoInitials: "ME",
+        // Nomor WhatsApp Resmi Mbarep Entertainment (+62 813-2715-3153)
+        whatsappNumber: "6281327153153",
+        displayPhone: "+62 813-2715-3153",
+        address: "Bantarsari, Kabupaten Cilacap, Jawa Tengah",
+        serviceArea: "Melayani Area Bantarsari, Cilacap & Sekitarnya",
+        operatingHours: "Setiap Hari • 08.00 – 21.00 WIB",
+        instagram: "@mbarepentertainment",
+        tiktok: "@mbareptarub.cilacap"
+      },
+      developer: {
+        brand: "appik.",
+        subtitle: "SOFTWARE HOUSE — by YASA CCTV"
+      },
+      hero: {
+        badge: "Audio • Tarub • Dekorasi • Rigging • Lighting",
+        headline: "Wujudkan Hajatan Istimewa, Sesuai Keinginanmu.",
+        subheadline: "Pilih tenda tarub, dekorasi, audio sound system, rigging, dan perlengkapan acara di Bantarsari & Cilacap dalam satu tempat.",
+        image: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80"
+      },
+      categories: [
+        { id: "all", name: "Semua", image: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=300&q=75" },
+        { id: "tenda-tarub", name: "Tenda Tarub", image: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=300&q=75" },
+        { id: "tenda-dekorasi", name: "Tenda Dekorasi", image: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=300&q=75" },
+        { id: "tenda-roder", name: "Tenda Roder", image: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=300&q=75" },
+        { id: "tenda-kerucut", name: "Tenda Kerucut", image: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=300&q=75" },
+        { id: "pelaminan", name: "Dekorasi Pelaminan", image: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=300&q=75" },
+        { id: "kursi-meja", name: "Kursi & Meja", image: "https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=300&q=75" },
+        { id: "panggung", name: "Panggung", image: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=300&q=75" },
+        { id: "sound-system", name: "Sound System", image: "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=300&q=75" },
+        { id: "lighting", name: "Lighting", image: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=300&q=75" },
+        { id: "kipas-blower", name: "Kipas Blower", image: "https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=300&q=75" },
+        { id: "prasmanan", name: "Peralatan Prasmanan", image: "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=300&q=75" },
+        { id: "karpet", name: "Karpet", image: "https://images.unsplash.com/photo-1600166898405-da9535204843?auto=format&fit=crop&w=300&q=75" },
+        { id: "lainnya", name: "Perlengkapan Lainnya", image: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=300&q=75" }
+      ],
+      products: [
+        {
+          id: "prd-01",
+          name: "Tenda Dekorasi Serut VIP",
+          category: "tenda-dekorasi",
+          categoryLabel: "Tenda Dekorasi",
+          price: 45000,
+          unit: "/ m²",
+          minQty: 24,
+          popular: true,
+          variants: ["Putih - Champagne Gold", "Putih - Sage Green", "Putih - Maroon", "Full Putih Klasik"],
+          images: [
+            "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80"
+          ],
+          description: "Tenda rangka besi galvanis kokoh dengan plafon kain serut elegan, rumbai tiang, dan pencahayaan lampu gantung hangat. Cocok untuk resepsi pernikahan & acara keluarga."
+        },
+        {
+          id: "prd-02",
+          name: "Tenda Tarub Hajatan Standar",
+          category: "tenda-tarub",
+          categoryLabel: "Tenda Tarub",
+          price: 25000,
+          unit: "/ m²",
+          minQty: 24,
+          popular: true,
+          variants: ["Biru Putih", "Hijau Putih", "Merah Putih"],
+          images: [
+            "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=80"
+          ],
+          description: "Tenda tarub terpal tebal tahan hujan & panas matahari dengan plafon kain standar rapi. Pilihan hemat dan praktis untuk pengajian, syukuran, dan hajatan rumahan."
+        },
+        {
+          id: "prd-03",
+          name: "Tenda Roder Bentang Lebar",
+          category: "tenda-roder",
+          categoryLabel: "Tenda Roder",
+          price: 85000,
+          unit: "/ m²",
+          minQty: 50,
+          popular: true,
+          variants: ["Polos Putih Eksklusif", "Full Dekorasi Plafon", "Transparan Clear"],
+          images: [
+            "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80"
+          ],
+          description: "Tenda konstruksi aluminium tanpa tiang tengah sehingga pandangan tamu ke pelaminan atau panggung sepenuhnya lega dan mewah."
+        },
+        {
+          id: "prd-04",
+          name: "Tenda Kerucut Sarnafil 3x3m",
+          category: "tenda-kerucut",
+          categoryLabel: "Tenda Kerucut",
+          price: 450000,
+          unit: "/ unit",
+          minQty: 1,
+          popular: false,
+          variants: ["Ukuran 3x3 Meter", "Ukuran 5x5 Meter"],
+          images: [
+            "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80"
+          ],
+          description: "Tenda kerucut modern warna putih bersih, ideal untuk area penerima tamu, booth bazar, pos panitia, atau area catering."
+        },
+        {
+          id: "prd-05",
+          name: "Set Dekorasi Pelaminan Modern",
+          category: "pelaminan",
+          categoryLabel: "Dekorasi Pelaminan",
+          price: 4500000,
+          unit: "/ set",
+          minQty: 1,
+          popular: true,
+          variants: ["Adat Jawa Modern", "Nasional Rustic", "Minimalis Pastel", "Khitanan Ceria"],
+          images: [
+            "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80"
+          ],
+          description: "Set pelaminan lebar 6–8 meter lengkap dengan sofa pengantin, rangkaian bunga artificial premium, mini garden, karpet permadani, dan standing flower."
+        },
+        {
+          id: "prd-06",
+          name: "Kursi Futura + Cover & Pita",
+          category: "kursi-meja",
+          categoryLabel: "Kursi & Meja",
+          price: 15000,
+          unit: "/ unit",
+          minQty: 20,
+          popular: true,
+          variants: ["Cover Putih + Pita Gold", "Cover Putih + Pita Hijau", "Cover Hitam + Pita Gold", "Polos Tanpa Cover"],
+          images: [
+            "https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=800&q=80"
+          ],
+          description: "Kursi susun stainless berlapis busa empuk lengkap dengan sarung kursi ketat rapi dan pita sesuai tema warna acara Anda."
+        },
+        {
+          id: "prd-07",
+          name: "Kursi Tiffany Acrylic / Kayu",
+          category: "kursi-meja",
+          categoryLabel: "Kursi & Meja",
+          price: 35000,
+          unit: "/ unit",
+          minQty: 10,
+          popular: false,
+          variants: ["Putih + Bantalan", "Gold + Bantalan", "Transparan + Bantalan"],
+          images: [
+            "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80"
+          ],
+          description: "Kursi tamu VIP bergaya klasik modern dengan bantalan duduk empuk, memberikan kesan mewah pada area akad maupun resepsi."
+        },
+        {
+          id: "prd-08",
+          name: "Meja Prasmanan + Skirting Dekor",
+          category: "kursi-meja",
+          categoryLabel: "Kursi & Meja",
+          price: 120000,
+          unit: "/ unit",
+          minQty: 1,
+          popular: false,
+          variants: ["Ukuran 180x80 cm", "Meja Bulat Diameter 160 cm"],
+          images: [
+            "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=800&q=80"
+          ],
+          description: "Meja kokoh lengkap dengan taplak putih bersih dan kain rumbai (skirting) senada warna tema tenda."
+        },
+        {
+          id: "prd-09",
+          name: "Panggung Rigging / Pelaminan",
+          category: "panggung",
+          categoryLabel: "Panggung",
+          price: 65000,
+          unit: "/ m²",
+          minQty: 12,
+          popular: false,
+          variants: ["Tinggi 40 cm + Karpet", "Tinggi 60 cm + Karpet", "Tinggi 100 cm Hiburan"],
+          images: [
+            "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=800&q=80"
+          ],
+          description: "Panggung rangka besi kuat dengan lantai multiplek tebal berlapis karpet baru, aman untuk pelaminan maupun panggung hiburan."
+        },
+        {
+          id: "prd-10",
+          name: "Paket Sound System Hajatan 3000W",
+          category: "sound-system",
+          categoryLabel: "Sound System",
+          price: 1500000,
+          unit: "/ paket",
+          minQty: 1,
+          popular: true,
+          variants: ["Paket Akad / Pengajian (1500W)", "Paket Resepsi (3000W)", "Paket Live Musik (5000W)"],
+          images: [
+            "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=800&q=80"
+          ],
+          description: "Suara jernih bebas dengung lengkap dengan 2–4 speaker aktif, mixer digital, 2 mic wireless, dan operator standby selama acara."
+        },
+        {
+          id: "prd-11",
+          name: "Paket Lighting Dekor & Pelaminan",
+          category: "lighting",
+          categoryLabel: "Lighting",
+          price: 850000,
+          unit: "/ set",
+          minQty: 1,
+          popular: false,
+          variants: ["Warm White Ambience", "RGB Par LED Full Color", "Fairy Light Plafon"],
+          images: [
+            "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80"
+          ],
+          description: "Pencahayaan sorot pelaminan, lampu par LED warna-warni, dan lampu gantung kristal untuk suasana malam yang dramatis."
+        },
+        {
+          id: "prd-12",
+          name: "Kipas Angin Blower Embun (Misty Fan)",
+          category: "kipas-blower",
+          categoryLabel: "Kipas Blower",
+          price: 300000,
+          unit: "/ unit",
+          minQty: 1,
+          popular: true,
+          variants: ["Tangki 45 Liter (Standar)", "Tangki 60 Liter (Jumbo)"],
+          images: [
+            "https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=800&q=80"
+          ],
+          description: "Kipas kabut air berdaya hembus jauh yang menjaga area tenda tetap sejuk dan nyaman meski tamu penuh di siang hari."
+        },
+        {
+          id: "prd-13",
+          name: "Set Alat Prasmanan Stainless (100 Porsi)",
+          category: "prasmanan",
+          categoryLabel: "Peralatan Prasmanan",
+          price: 950000,
+          unit: "/ set",
+          minQty: 1,
+          popular: false,
+          variants: ["Set 100 Porsi", "Set 200 Porsi", "Set 300 Porsi"],
+          images: [
+            "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=800&q=80"
+          ],
+          description: "Lengkap 6 pemanas roll-top stainless, piring keramik, sendok garpu, mangkuk sup, tempat nasi, dan gelas saji higienis."
+        },
+        {
+          id: "prd-14",
+          name: "Karpet Jalan & Area Tamu",
+          category: "karpet",
+          categoryLabel: "Karpet",
+          price: 15000,
+          unit: "/ m²",
+          minQty: 12,
+          popular: false,
+          variants: ["Merah Marun", "Hijau Zamrud", "Abu-Abu Modern"],
+          images: [
+            "https://images.unsplash.com/photo-1600166898405-da9535204843?auto=format&fit=crop&w=800&q=80"
+          ],
+          description: "Karpet buana bersih dan rapi untuk alas area tamu, jalan masuk pengantin, maupun acara pengajian duduk lesehan."
+        },
+        {
+          id: "prd-15",
+          name: "Genset Silent 20 kVA + BBM",
+          category: "lainnya",
+          categoryLabel: "Perlengkapan Lainnya",
+          price: 1800000,
+          unit: "/ hari",
+          minQty: 1,
+          popular: false,
+          variants: ["20 kVA (Standar Hajatan)", "40 kVA (Acara Besar)"],
+          images: [
+            "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=800&q=80"
+          ],
+          description: "Cadangan daya listrik suara senyap (silent) lengkap dengan kabel distribusi dan teknisi siaga agar acara berjalan lancar tanpa mati lampu."
+        }
+      ],
+      packages: [
+        {
+          id: "pkg-sederhana",
+          name: "Paket Hajatan Sederhana",
+          tag: "Hemat & Praktis",
+          subtitle: "Cocok untuk syukuran, tahlilan, atau pengajian ±100 tamu",
+          image: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=80",
+          items: [
+            { productId: "prd-02", qty: 36 }, // Tenda Tarub 6x6m
+            { productId: "prd-06", qty: 80 }, // Kursi Futura
+            { productId: "prd-08", qty: 2 },  // Meja Prasmanan
+            { productId: "prd-10", qty: 1 },  // Sound System
+            { productId: "prd-12", qty: 2 }   // Kipas Blower
+          ]
+        },
+        {
+          id: "pkg-khitanan",
+          name: "Paket Khitanan",
+          tag: "Favorit Keluarga",
+          subtitle: "Lengkap dekorasi panggung khitan & area tamu ±200 tamu",
+          image: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80",
+          items: [
+            { productId: "prd-01", qty: 48 }, // Tenda Dekorasi Serut 6x8m
+            { productId: "prd-05", qty: 1 },  // Set Dekorasi Khitanan
+            { productId: "prd-06", qty: 120 },// Kursi Futura
+            { productId: "prd-08", qty: 3 },  // Meja Prasmanan
+            { productId: "prd-10", qty: 1 },  // Sound System
+            { productId: "prd-12", qty: 2 }   // Kipas Blower
+          ]
+        },
+        {
+          id: "pkg-pernikahan",
+          name: "Paket Pernikahan",
+          tag: "Terlaris",
+          subtitle: "Resepsi rumahan elegan lengkap pelaminan & prasmanan ±300 tamu",
+          image: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80",
+          items: [
+            { productId: "prd-01", qty: 72 }, // Tenda Dekorasi 6x12m
+            { productId: "prd-05", qty: 1 },  // Set Pelaminan Modern
+            { productId: "prd-09", qty: 18 }, // Panggung Pelaminan
+            { productId: "prd-06", qty: 150 },// Kursi Futura Cover
+            { productId: "prd-08", qty: 4 },  // Meja Prasmanan
+            { productId: "prd-13", qty: 2 },  // Set Alat Prasmanan
+            { productId: "prd-10", qty: 1 },  // Sound System
+            { productId: "prd-11", qty: 1 },  // Lighting
+            { productId: "prd-12", qty: 3 }   // Kipas Blower
+          ]
+        },
+        {
+          id: "pkg-pernikahan-premium",
+          name: "Paket Pernikahan Premium",
+          tag: "Eksklusif VIP",
+          subtitle: "Konsep mewah tanpa tiang tengah dengan kursi Tiffany & genset",
+          image: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80",
+          items: [
+            { productId: "prd-03", qty: 100 },// Tenda Roder 10x10m
+            { productId: "prd-05", qty: 1 },  // Set Pelaminan Premium
+            { productId: "prd-09", qty: 24 }, // Panggung Pelaminan
+            { productId: "prd-07", qty: 100 },// Kursi Tiffany
+            { productId: "prd-06", qty: 100 },// Kursi Futura
+            { productId: "prd-14", qty: 100 },// Full Karpet
+            { productId: "prd-10", qty: 1 },  // Sound System
+            { productId: "prd-11", qty: 1 },  // Lighting
+            { productId: "prd-12", qty: 4 },  // Kipas Blower
+            { productId: "prd-15", qty: 1 }   // Genset Silent
+          ]
+        },
+        {
+          id: "pkg-outdoor",
+          name: "Paket Acara Outdoor",
+          tag: "Garden & Lapangan",
+          subtitle: "Untuk gathering, acara sekolah, atau garden party terbuka",
+          image: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80",
+          items: [
+            { productId: "prd-04", qty: 4 },  // 4 Unit Tenda Kerucut
+            { productId: "prd-09", qty: 24 }, // Panggung Utama
+            { productId: "prd-06", qty: 150 },// Kursi Futura
+            { productId: "prd-10", qty: 1 },  // Sound System
+            { productId: "prd-11", qty: 1 },  // Lighting
+            { productId: "prd-15", qty: 1 }   // Genset Silent
+          ]
+        },
+        {
+          id: "pkg-custom",
+          name: "Paket Custom Sesuai Kebutuhan",
+          tag: "Fleksibel 100%",
+          subtitle: "Susun sendiri kombinasi tenda, kursi, & perlengkapan sesuai anggaran",
+          image: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
+          items: [
+            { productId: "prd-01", qty: 36 },
+            { productId: "prd-06", qty: 50 },
+            { productId: "prd-08", qty: 2 }
+          ]
+        }
+      ],
+      gallery: [
+        {
+          id: "gal-01",
+          title: "Resepsi Pernikahan Adat Modern",
+          category: "Pernikahan",
+          location: "Area Perumahan Kota",
+          image: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80",
+          description: "Pemasangan tenda dekorasi plafon serut putih-champagne ukuran 8x15 meter lengkap dengan pelaminan modern dan pencahayaan warm white."
+        },
+        {
+          id: "gal-02",
+          title: "Tenda Roder Resepsi Halaman Luas",
+          category: "Dekorasi premium",
+          location: "Gedung & Halaman Terbuka",
+          image: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80",
+          description: "Tenda roder bentang 10 meter tanpa tiang tengah dengan kursi Tiffany dan rangkaian bunga gantung eksklusif."
+        },
+        {
+          id: "gal-03",
+          title: "Tasyakuran & Walimatul Khitan",
+          category: "Khitanan",
+          location: "Kediaman Keluarga",
+          image: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80",
+          description: "Kombinasi tenda dekorasi bernuansa hijau-emas dengan panggung khusus khitan dan area prasmanan keluarga."
+        },
+        {
+          id: "gal-04",
+          title: "Pengajian Akbar & Majelis Taklim",
+          category: "Pengajian",
+          location: "Halaman Masjid",
+          image: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=80",
+          description: "Pemasangan tenda tarub bentang luas 12x20 meter dengan alas karpet penuh dan sound system jernih untuk 400 jamaah."
+        },
+        {
+          id: "gal-05",
+          title: "Garden Party & Gathering Perusahaan",
+          category: "Acara outdoor",
+          location: "Taman Kota",
+          image: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80",
+          description: "Deretan tenda kerucut sarnafil 3x3m dan panggung hiburan outdoor lengkap dengan lighting malam."
+        },
+        {
+          id: "gal-06",
+          title: "Dekorasi Pelaminan Gedung Indoor",
+          category: "Acara indoor",
+          location: "Aula Serbaguna",
+          image: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
+          description: "Instalasi pelaminan 8 meter, karpet jalan pengantin, dan penataan 250 kursi Futura cover putih pita gold."
+        },
+        {
+          id: "gal-07",
+          title: "Tenda Tarub Hajatan Rumahan Rapi",
+          category: "Tenda sederhana",
+          location: "Pemukiman Warga",
+          image: "https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=800&q=80",
+          description: "Pemasangan tenda tarub presisi menyesuaikan lebar jalan depan rumah lengkap dengan meja prasmanan dan kipas blower."
+        },
+        {
+          id: "gal-08",
+          title: "Set Meja Prasmanan VIP & Catering",
+          category: "Dekorasi premium",
+          location: "Area Resepsi",
+          image: "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=800&q=80",
+          description: "Penataan area prasmanan higienis dengan skirting kain serasi dan peralatan pemanas stainless lengkap."
+        }
+      ]
+    };
+
+    // Fallback SVG image generator jika gambar internet gagal dimuat
+    const FALLBACK_IMG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+        <rect width="600" height="400" fill="#E8F2EE"/>
+        <path d="M180 260 L300 130 L420 260 Z" fill="#0F4C3A" opacity="0.2"/>
+        <path d="M220 260 L300 165 L380 260 Z" fill="#B68338" opacity="0.35"/>
+        <text x="300" y="305" font-family="sans-serif" font-size="16" font-weight="600" fill="#0F4C3A" text-anchor="middle">Foto Ilustrasi Tenda & Dekorasi</text>
+      </svg>
+    `);
+  </script>
+
+  <!-- =====================================================================
+       TOP APPLICATION HEADER (MOBILE & DESKTOP RESPONSIVE)
+  ====================================================================== -->
+  <header class="sticky top-0 z-40 bg-brand-primary text-white border-b border-amber-500/20 shadow-md">
+    <!-- Subtle Demo & Developer Top Strip -->
+    <div class="bg-brand-dark text-white text-[11px] py-1 px-3 border-b border-white/10">
+      <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5">
+          <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold tracking-wider bg-brand-gold text-brand-dark uppercase">
+            DEMO WEBSITE
+          </span>
+          <span class="truncate text-stone-300 hidden sm:inline">Bantarsari, Cilacap • Harga & foto adalah ilustrasi simulasi</span>
+          <span class="truncate text-stone-300 sm:hidden">Bantarsari, Cilacap</span>
+        </div>
+        <div class="text-right shrink-0 text-stone-400">
+          by <span class="font-bold text-amber-400 tracking-tight">appik.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Brand Header (Dark & Gold Theme Matching Mbarep Logo) -->
+    <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-15 py-2 flex items-center justify-between gap-3">
+      <!-- Business Identity with Custom Vector Emblem Matching Uploaded Logo -->
+      <button onclick="navigateTo('beranda')" class="flex items-center gap-2.5 text-left min-w-0 group">
+        <div class="w-11 h-10 rounded-xl bg-brand-dark border border-amber-400/40 flex items-center justify-center shrink-0 shadow-sm group-hover:border-amber-400 transition-colors p-1" id="header-logo">
+          <!-- Custom SVG Emblem: Gold Tent Canopy + Speaker + Audio Wave -->
+          <svg viewBox="0 0 120 85" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="mbarepGold" x1="0" y1="0" x2="120" y2="85" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F7D774"/>
+                <stop offset="50%" stop-color="#D4A024"/>
+                <stop offset="100%" stop-color="#9E6F0E"/>
+              </linearGradient>
+            </defs>
+            <!-- Tent Canopy Drapes -->
+            <path d="M60 6 C46 22, 24 28, 6 26 C22 33, 44 31, 60 15 Z" fill="url(#mbarepGold)"/>
+            <path d="M60 15 C46 28, 28 34, 14 34 C29 39, 47 36, 60 22 Z" fill="url(#mbarepGold)"/>
+            <path d="M60 6 C74 22, 96 28, 114 26 C98 33, 76 31, 60 15 Z" fill="url(#mbarepGold)"/>
+            <path d="M60 15 C74 28, 92 34, 106 34 C91 39, 73 36, 60 22 Z" fill="url(#mbarepGold)"/>
+            <!-- Speaker Circle Left -->
+            <circle cx="24" cy="56" r="14" stroke="url(#mbarepGold)" stroke-width="3"/>
+            <circle cx="24" cy="56" r="8" stroke="#FFFFFF" stroke-width="2"/>
+            <circle cx="24" cy="56" r="3.5" fill="url(#mbarepGold)"/>
+            <!-- Bold M & Audio Pulse -->
+            <path d="M44 68 V44 L55 58 L66 44 V68" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M73 58 H81 L86 46 L92 70 L98 51 L103 61 H114" stroke="url(#mbarepGold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-bold text-sm sm:text-base text-white tracking-wide truncate leading-tight" id="header-business-name">
+            Mbarep Entertainment
+          </h1>
+          <p class="text-[10px] text-amber-400 font-semibold tracking-wider truncate leading-tight mt-0.5" id="header-tagline">
+            AUDIO | TARUB | DEKORASI | RIGGING | LIGHTING
+          </p>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation (Hidden on Mobile, visible on lg+) -->
+      <nav class="hidden lg:flex items-center gap-1 bg-white/10 p-1 rounded-xl border border-white/10">
+        <button onclick="navigateTo('beranda')" data-nav="beranda" class="desktop-nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all">Beranda</button>
+        <button onclick="navigateTo('katalog')" data-nav="katalog" class="desktop-nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all">Katalog</button>
+        <button onclick="navigateTo('paket')" data-nav="paket" class="desktop-nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all">Paket Hajatan</button>
+        <button onclick="navigateTo('rencanakan')" data-nav="rencanakan" class="desktop-nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all">Rencanakan Acara</button>
+        <button onclick="navigateTo('galeri')" data-nav="galeri" class="desktop-nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all">Galeri</button>
+      </nav>
+
+      <!-- Right Action Buttons -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="openDirectWhatsAppQuick()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-brand-gold hover:bg-amber-500 text-brand-dark font-bold text-xs transition-colors shadow-xs">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Chat WA</span>
+        </button>
+
+        <button onclick="navigateTo('keranjang')" class="relative p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors" aria-label="Keranjang">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-amber-400"></i>
+          <span id="header-cart-badge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-brand-gold text-brand-dark text-[10px] font-bold flex items-center justify-center shadow-sm">
+            0
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN APPLICATION VIEWPORT (SPA SECTIONS)
+  ====================================================================== -->
+  <main id="app-main" class="max-w-6xl mx-auto pb-safe min-h-screen">
+
+    <!-- ==================== VIEW 1: BERANDA ==================== -->
+    <section id="view-beranda" class="animate-view space-y-5 px-3.5 sm:px-6 pt-3">
+      
+      <!-- Hero Banner -->
+      <div class="relative rounded-2xl overflow-hidden shadow-soft bg-brand-dark">
+        <img 
+          id="hero-image"
+          src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80" 
+          onerror="this.src=FALLBACK_IMG"
+          alt="Pemasangan Tenda Hajatan" 
+          class="w-full h-[330px] sm:h-[400px] object-cover object-center opacity-85"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/15"></div>
+        
+        <div class="absolute inset-0 p-4 sm:p-8 flex flex-col justify-end">
+          <div class="inline-flex items-center gap-1.5 self-start px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-[11px] font-medium mb-2.5">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-300"></i>
+            <span id="hero-badge">Layanan Hajatan & Event Terpercaya</span>
+          </div>
+
+          <h2 id="hero-headline" class="font-serif text-2xl sm:text-4xl font-bold text-white leading-snug max-w-xl">
+            Wujudkan Hajatan Istimewa, Sesuai Keinginanmu.
+          </h2>
+          <p id="hero-subheadline" class="text-stone-200 text-xs sm:text-base mt-1.5 max-w-lg leading-relaxed">
+            Pilih tenda, dekorasi, dan perlengkapan acara dalam satu tempat.
+          </p>
+
+          <!-- Primary & Secondary CTAs -->
+          <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 mt-4">
+            <button onclick="navigateTo('katalog')" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-brand-gold hover:bg-amber-500 text-brand-dark font-bold text-xs sm:text-sm shadow-lg transition-all active:scale-[0.98]">
+              <i data-lucide="layout-grid" class="w-4 h-4"></i>
+              <span>Lihat Katalog</span>
+            </button>
+            <button onclick="navigateTo('rencanakan')" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white/95 hover:bg-white text-brand-primary font-bold text-xs sm:text-sm shadow-lg transition-all active:scale-[0.98]">
+              <i data-lucide="wand-2" class="w-4 h-4 text-brand-gold"></i>
+              <span>Rencanakan Acara</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Value Strip (Compact Android App Pill Cards) -->
+      <div class="grid grid-cols-3 gap-2">
+        <div class="bg-white rounded-xl p-2.5 border border-stone-100 shadow-card flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-1.5 sm:gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-brand-light text-brand-primary flex items-center justify-center shrink-0">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <p class="text-[11px] sm:text-xs font-bold text-brand-ink leading-tight">Rangka Kokoh</p>
+            <p class="text-[10px] text-stone-500 mt-0.5 hidden sm:block">Pemasangan rapi & aman</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl p-2.5 border border-stone-100 shadow-card flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-1.5 sm:gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-brand-goldLight text-brand-gold flex items-center justify-center shrink-0">
+            <i data-lucide="calculator" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <p class="text-[11px] sm:text-xs font-bold text-brand-ink leading-tight">Estimasi Instan</p>
+            <p class="text-[10px] text-stone-500 mt-0.5 hidden sm:block">Hitung biaya transparan</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl p-2.5 border border-stone-100 shadow-card flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-1.5 sm:gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-brand-light text-brand-primary flex items-center justify-center shrink-0">
+            <i data-lucide="truck" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <p class="text-[11px] sm:text-xs font-bold text-brand-ink leading-tight">Terima Beres</p>
+            <p class="text-[10px] text-stone-500 mt-0.5 hidden sm:block">Antar, pasang & bongkar</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kategori Layanan Bergambar -->
+      <div>
+        <div class="flex items-center justify-between mb-2.5">
+          <div>
+            <h3 class="font-bold text-sm sm:text-base text-brand-ink">Kategori Perlengkapan</h3>
+            <p class="text-[11px] text-stone-500">Geser untuk melihat semua kategori sewa</p>
+          </div>
+          <button onclick="navigateTo('katalog')" class="text-xs font-semibold text-brand-primary hover:underline flex items-center gap-0.5">
+            Semua <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <div id="home-categories-scroll" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Paket Hajatan Pilihan -->
+      <div>
+        <div class="flex items-center justify-between mb-2.5">
+          <div>
+            <h3 class="font-bold text-sm sm:text-base text-brand-ink">Paket Hajatan Pilihan</h3>
+            <p class="text-[11px] text-stone-500">Bisa ditambah atau dikurangi sesuai kebutuhan</p>
+          </div>
+          <button onclick="navigateTo('paket')" class="text-xs font-semibold text-brand-primary hover:underline flex items-center gap-0.5">
+            Lihat Semua <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <div id="home-packages-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Interactive Event Planner Banner Callout -->
+      <div class="rounded-2xl bg-gradient-to-br from-brand-primary to-brand-dark p-4 sm:p-6 text-white shadow-soft relative overflow-hidden">
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1 max-w-md">
+            <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-brand-gold text-white">
+              Fitur Unggulan
+            </span>
+            <h3 class="font-serif text-lg sm:text-xl font-bold leading-snug">
+              Bingung Hitung Kebutuhan Tenda & Kursi?
+            </h3>
+            <p class="text-xs text-emerald-100 leading-relaxed">
+              Gunakan <strong>Perencana Acara Interaktif</strong>. Masukkan jumlah tamu & luas lokasi, sistem otomatis menghitung rekomendasi perlengkapan dan estimasi biayanya.
+            </p>
+          </div>
+          <button onclick="navigateTo('rencanakan')" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white text-brand-primary font-bold text-xs sm:text-sm hover:bg-brand-goldLight transition-colors shadow-md">
+            <i data-lucide="sparkles" class="w-4 h-4 text-brand-gold"></i>
+            <span>Mulai Hitung Estimasi</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Produk Populer (2 Kolom pada Smartphone) -->
+      <div>
+        <div class="flex items-center justify-between mb-2.5">
+          <div>
+            <h3 class="font-bold text-sm sm:text-base text-brand-ink">Perlengkapan Populer</h3>
+            <p class="text-[11px] text-stone-500">Paling sering disewa untuk acara & hajatan</p>
+          </div>
+          <button onclick="navigateTo('katalog')" class="text-xs font-semibold text-brand-primary hover:underline flex items-center gap-0.5">
+            Katalog <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <div id="home-popular-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Galeri Hasil Pemasangan Preview -->
+      <div>
+        <div class="flex items-center justify-between mb-2.5">
+          <div>
+            <h3 class="font-bold text-sm sm:text-base text-brand-ink">Galeri Hasil Pemasangan</h3>
+            <p class="text-[11px] text-stone-500">Inspirasi dekorasi & penataan tenda</p>
+          </div>
+          <button onclick="navigateTo('galeri')" class="text-xs font-semibold text-brand-primary hover:underline flex items-center gap-0.5">
+            Semua Foto <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <div id="home-gallery-preview" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Informasi Layanan & Konsultasi WhatsApp -->
+      <div class="bg-white rounded-2xl p-4 sm:p-6 border border-stone-200/80 shadow-card space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-100 pb-4">
+          <div>
+            <h3 class="font-bold text-base text-brand-ink" id="info-business-name">Mbarep Entertainment</h3>
+            <p class="text-xs text-stone-500 mt-0.5" id="info-service-area">Melayani Area Bantarsari, Cilacap & Sekitarnya</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="openConsultModal()" class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-brand-light text-brand-primary border border-amber-300/60 hover:bg-amber-100 font-semibold text-xs transition-colors">
+              <i data-lucide="clipboard-list" class="w-4 h-4 text-brand-gold"></i>
+              <span>Form Konsultasi</span>
+            </button>
+            <button onclick="openDirectWhatsAppQuick()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm shadow-sm transition-colors">
+              <i data-lucide="phone-call" class="w-4 h-4"></i>
+              <span>Chat WhatsApp (+62 813-2715-3153)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-stone-600">
+          <div class="flex items-start gap-2.5">
+            <i data-lucide="map-pin" class="w-4 h-4 text-brand-gold shrink-0 mt-0.5"></i>
+            <div>
+              <span class="font-semibold text-brand-ink block">Lokasi Basecamp</span>
+              <span id="info-address">Bantarsari, Kabupaten Cilacap, Jawa Tengah</span>
+            </div>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <i data-lucide="at-sign" class="w-4 h-4 text-brand-gold shrink-0 mt-0.5"></i>
+            <div>
+              <span class="font-semibold text-brand-ink block">Media Sosial & Kontak</span>
+              <span class="block">WA: +62 813-2715-3153</span>
+              <span class="text-[11px] text-stone-500">IG: @mbarepentertainment • TikTok: @mbareptarub.cilacap</span>
+            </div>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <i data-lucide="clock" class="w-4 h-4 text-brand-gold shrink-0 mt-0.5"></i>
+            <div>
+              <span class="font-semibold text-brand-ink block">Jam Operasional</span>
+              <span id="info-hours">Setiap Hari • 08.00 – 21.00 WIB</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Elegant Developer Attribution Footer -->
+      <footer class="pt-2 pb-4 text-center space-y-1">
+        <p class="text-[11px] text-stone-400">
+          Demo Website Dikembangkan Oleh
+        </p>
+        <p class="text-xs font-bold text-stone-600 tracking-tight">
+          appik. <span class="font-normal text-stone-400">— SOFTWARE HOUSE by YASA CCTV</span>
+        </p>
+      </footer>
+    </section>
+
+    <!-- ==================== VIEW 2: KATALOG PERLENGKAPAN ==================== -->
+    <section id="view-katalog" class="hidden animate-view space-y-3 pt-3">
+      <!-- Sticky Search & Category Filter Bar -->
+      <div class="sticky top-14 z-30 bg-brand-ivory/95 backdrop-blur-md px-3.5 sm:px-6 py-2.5 border-b border-stone-200/70 space-y-2.5">
+        <div class="flex items-center gap-2">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input 
+              id="catalog-search-input"
+              type="text" 
+              placeholder="Cari tenda, kursi, pelaminan, blower..." 
+              oninput="handleCatalogSearch(this.value)"
+              class="w-full pl-9 pr-8 py-2.5 rounded-xl bg-white border border-stone-200 text-xs sm:text-sm focus:outline-none focus:border-brand-primary shadow-sm"
+            />
+            <button id="catalog-clear-search" onclick="clearCatalogSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700">
+              <i data-lucide="x-circle" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <button onclick="navigateTo('paket')" class="shrink-0 px-3 py-2.5 rounded-xl bg-brand-goldLight text-brand-gold font-semibold text-xs flex items-center gap-1.5 border border-amber-200/70">
+            <i data-lucide="package" class="w-4 h-4"></i>
+            <span>Paket</span>
+          </button>
+        </div>
+
+        <!-- Horizontal Scrollable Categories -->
+        <div id="catalog-category-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Catalog Results Info & 2-Column Mobile Product Grid -->
+      <div class="px-3.5 sm:px-6 space-y-3">
+        <div class="flex items-center justify-between">
+          <p id="catalog-result-count" class="text-xs text-stone-500 font-medium">Menampilkan 15 perlengkapan</p>
+          <span class="text-[10px] px-2 py-0.5 rounded bg-stone-200/70 text-stone-600 font-medium">Harga Estimasi Demo</span>
+        </div>
+
+        <div id="catalog-products-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="catalog-empty-state" class="hidden py-12 text-center space-y-2.5">
+          <div class="w-12 h-12 rounded-2xl bg-stone-200/70 text-stone-400 flex items-center justify-center mx-auto">
+            <i data-lucide="search-x" class="w-6 h-6"></i>
+          </div>
+          <p class="font-semibold text-sm text-brand-ink">Perlengkapan tidak ditemukan</p>
+          <p class="text-xs text-stone-500 max-w-xs mx-auto">Coba kata kunci lain atau pilih kategori "Semua" untuk melihat seluruh katalog.</p>
+          <button onclick="resetCatalogFilters()" class="px-4 py-2 rounded-xl bg-brand-primary text-white text-xs font-semibold">
+            Reset Pencarian
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: PAKET HAJATAN ==================== -->
+    <section id="view-paket" class="hidden animate-view px-3.5 sm:px-6 pt-3 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-brand-ink">Paket Penyewaan Hajatan</h2>
+          <p class="text-xs text-stone-500 mt-0.5">Pilih paket siap pakai atau sesuaikan isi perlengkapannya</p>
+        </div>
+        <button onclick="navigateTo('katalog')" class="text-xs font-semibold text-brand-primary bg-brand-light px-3 py-1.5 rounded-lg">
+          Satuan
+        </button>
+      </div>
+
+      <div id="all-packages-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: PERENCANA ACARA INTERAKTIF ==================== -->
+    <section id="view-rencanakan" class="hidden animate-view px-3.5 sm:px-6 pt-3 space-y-4">
+      <div class="bg-white rounded-2xl p-4 sm:p-6 border border-stone-200/80 shadow-card space-y-4">
+        <!-- Header & Progress Indicator -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-gold">Simulasi Kebutuhan</span>
+              <h2 class="font-serif text-lg sm:text-xl font-bold text-brand-ink">Perencana Acara Interaktif</h2>
+            </div>
+            <span id="planner-step-badge" class="px-2.5 py-1 rounded-full bg-brand-light text-brand-primary text-xs font-bold">
+              Tahap 1 / 5
+            </span>
+          </div>
+
+          <!-- 5-Step Progress Bar -->
+          <div class="grid grid-cols-5 gap-1.5">
+            <div id="prog-1" class="h-1.5 rounded-full bg-brand-primary transition-all"></div>
+            <div id="prog-2" class="h-1.5 rounded-full bg-stone-200 transition-all"></div>
+            <div id="prog-3" class="h-1.5 rounded-full bg-stone-200 transition-all"></div>
+            <div id="prog-4" class="h-1.5 rounded-full bg-stone-200 transition-all"></div>
+            <div id="prog-5" class="h-1.5 rounded-full bg-stone-200 transition-all"></div>
+          </div>
+        </div>
+
+        <!-- STEP 1: JENIS ACARA -->
+        <div id="planner-step-1" class="planner-step space-y-3">
+          <h3 class="font-bold text-sm text-brand-ink">1. Pilih Jenis Acara Anda</h3>
+          <div id="planner-event-types" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- STEP 2: INFORMASI ACARA -->
+        <div id="planner-step-2" class="planner-step hidden space-y-3.5">
+          <h3 class="font-bold text-sm text-brand-ink">2. Informasi Detail Acara</h3>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Tanggal Acara</label>
+              <input type="date" id="plan-date" class="w-full px-3 py-2.5 rounded-xl border border-stone-200 text-xs sm:text-sm focus:outline-none focus:border-brand-primary" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Lokasi / Kecamatan Acara</label>
+              <input type="text" id="plan-location" placeholder="Contoh: Jl. Merdeka / Kec. Kota" class="w-full px-3 py-2.5 rounded-xl border border-stone-200 text-xs sm:text-sm focus:outline-none focus:border-brand-primary" />
+            </div>
+          </div>
+
+          <div class="bg-stone-50 p-3 rounded-xl border border-stone-200/70 space-y-2">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-semibold text-stone-700">Perkiraan Jumlah Tamu</label>
+              <span class="text-sm font-bold text-brand-primary"><span id="plan-guests-display">150</span> Tamu</span>
+            </div>
+            <input type="range" id="plan-guests" min="50" max="1000" step="25" value="150" oninput="syncPlannerGuests(this.value)" class="w-full accent-brand-primary cursor-pointer" />
+            <div class="flex justify-between text-[10px] text-stone-400">
+              <span>50 Tamu</span>
+              <span>300 Tamu</span>
+              <span>600 Tamu</span>
+              <span>1.000 Tamu</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Perkiraan Luas Area (m²)</label>
+              <input type="number" id="plan-area" value="60" min="18" max="1000" class="w-full px-3 py-2.5 rounded-xl border border-stone-200 text-xs sm:text-sm focus:outline-none focus:border-brand-primary" />
+              <p class="text-[10px] text-stone-400 mt-0.5">Contoh: 6x10m = 60 m²</p>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Jenis Area Lokasi</label>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" onclick="setPlanVenue('Outdoor')" id="venue-btn-Outdoor" class="venue-btn py-2.5 px-2 rounded-xl border text-xs font-semibold transition-all bg-brand-primary text-white border-brand-primary">
+                  Outdoor
+                </button>
+                <button type="button" onclick="setPlanVenue('Indoor')" id="venue-btn-Indoor" class="venue-btn py-2.5 px-2 rounded-xl border text-xs font-semibold transition-all bg-white text-stone-600 border-stone-200">
+                  Indoor
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: PILIHAN TENDA & DEKORASI -->
+        <div id="planner-step-3" class="planner-step hidden space-y-4">
+          <div>
+            <h3 class="font-bold text-sm text-brand-ink mb-2">3. Pilih Jenis Tenda Utama</h3>
+            <div id="planner-tent-cards" class="grid grid-cols-2 gap-2.5">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <div>
+            <h3 class="font-bold text-sm text-brand-ink mb-2">Pilih Tema Warna Dekorasi</h3>
+            <div id="planner-color-themes" class="flex flex-wrap gap-2">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 4: PERLENGKAPAN TAMBAHAN -->
+        <div id="planner-step-4" class="planner-step hidden space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-sm text-brand-ink">4. Perlengkapan Tambahan</h3>
+            <span class="text-[11px] text-stone-500">Pilih yang dibutuhkan</span>
+          </div>
+          <div id="planner-extras-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- STEP 5: REKOMENDASI & ESTIMASI OTOMATIS -->
+        <div id="planner-step-5" class="planner-step hidden space-y-4">
+          <div class="bg-brand-light/70 border border-emerald-200 rounded-xl p-3 space-y-1">
+            <div class="flex items-center gap-1.5 text-brand-primary font-bold text-xs">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span>Rekomendasi Sistem Berdasarkan Kebutuhan Acara</span>
+            </div>
+            <p id="planner-summary-meta" class="text-[11px] text-stone-600 leading-relaxed">
+              <!-- Filled dynamically -->
+            </p>
+          </div>
+
+          <!-- Editable Recommended Items -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-bold text-brand-ink uppercase tracking-wider">Rincian Kebutuhan (Dapat Diubah)</h4>
+              <span class="text-[11px] text-stone-500">Ubah jumlah (+/-)</span>
+            </div>
+            <div id="planner-recommendation-items" class="divide-y divide-stone-100 border border-stone-200 rounded-xl overflow-hidden bg-white">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Total Estimate Box -->
+          <div class="bg-stone-900 text-white rounded-xl p-4 flex items-center justify-between">
+            <div>
+              <p class="text-[11px] text-stone-400">Total Estimasi Biaya Sewa</p>
+              <p id="planner-total-price" class="text-lg sm:text-xl font-bold text-amber-300">Rp 0</p>
+            </div>
+            <span class="text-[10px] px-2 py-1 rounded bg-white/10 text-stone-200">Estimasi Demo</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button onclick="applyPlannerToCart()" class="w-full py-3 px-4 rounded-xl bg-brand-primary hover:bg-brand-dark text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition-colors">
+              <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+              <span>Masukkan Semua ke Keranjang</span>
+            </button>
+            <button onclick="sendPlannerQuoteDirectly()" class="w-full py-3 px-4 rounded-xl bg-brand-gold hover:bg-amber-600 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition-colors">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>Kirim Penawaran WhatsApp</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Wizard Navigation Controls -->
+        <div class="flex items-center justify-between pt-3 border-t border-stone-100">
+          <button id="planner-prev-btn" onclick="changePlannerStep(-1)" class="hidden px-4 py-2.5 rounded-xl border border-stone-200 text-stone-600 font-semibold text-xs sm:text-sm hover:bg-stone-50 flex items-center gap-1.5">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Sebelumnya</span>
+          </button>
+          <div class="flex-1"></div>
+          <button id="planner-next-btn" onclick="changePlannerStep(1)" class="px-5 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-dark text-white font-semibold text-xs sm:text-sm flex items-center gap-1.5 shadow-sm">
+            <span id="planner-next-label">Lanjut</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: GALERI HASIL PEMASANGAN ==================== -->
+    <section id="view-galeri" class="hidden animate-view space-y-3 pt-3">
+      <div class="px-3.5 sm:px-6 space-y-2.5">
+        <div>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-brand-ink">Galeri Hasil Pemasangan</h2>
+          <p class="text-xs text-stone-500">Tekan foto untuk melihat layar penuh & detail konsep</p>
+        </div>
+
+        <!-- Gallery Filter Chips -->
+        <div id="gallery-filter-chips" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Pinterest / Instagram Visual Grid -->
+      <div id="gallery-masonry-grid" class="px-3.5 sm:px-6 columns-2 sm:columns-3 lg:columns-4 gap-2.5 space-y-2.5">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 6: KERANJANG PENYEWAAN ==================== -->
+    <section id="view-keranjang" class="hidden animate-view px-3.5 sm:px-6 pt-3 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-brand-ink">Keranjang Penyewaan</h2>
+          <p class="text-xs text-stone-500">Atur jumlah barang & kirim permintaan penawaran</p>
+        </div>
+        <button id="cart-clear-btn" onclick="clearCart()" class="hidden text-xs font-semibold text-red-600 hover:bg-red-50 px-2.5 py-1.5 rounded-lg transition-colors">
+          Kosongkan
+        </button>
+      </div>
+
+      <!-- Empty Cart State -->
+      <div id="cart-empty-state" class="bg-white rounded-2xl p-8 border border-stone-200/80 text-center space-y-3">
+        <div class="w-14 h-14 rounded-2xl bg-brand-light text-brand-primary flex items-center justify-center mx-auto">
+          <i data-lucide="shopping-bag" class="w-7 h-7"></i>
+        </div>
+        <div class="space-y-1">
+          <h3 class="font-bold text-base text-brand-ink">Keranjang Penyewaan Masih Kosong</h3>
+          <p class="text-xs text-stone-500 max-w-xs mx-auto">Pilih perlengkapan dari katalog, pilih paket hajatan, atau gunakan Perencana Acara untuk menghitung otomatis.</p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-2 pt-2">
+          <button onclick="navigateTo('katalog')" class="px-4 py-2.5 rounded-xl bg-brand-primary text-white text-xs font-semibold">
+            Buka Katalog
+          </button>
+          <button onclick="navigateTo('rencanakan')" class="px-4 py-2.5 rounded-xl bg-brand-goldLight text-brand-gold text-xs font-semibold">
+            Rencanakan Acara
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Cart Layout -->
+      <div id="cart-content-wrapper" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- Left: Cart Items List -->
+        <div class="lg:col-span-2 space-y-2.5">
+          <div id="cart-items-list" class="space-y-2.5">
+            <!-- Rendered by JS -->
+          </div>
+          
+          <button onclick="navigateTo('katalog')" class="w-full py-2.5 rounded-xl border border-dashed border-brand-primary/40 text-brand-primary text-xs font-semibold hover:bg-brand-light/50 transition-colors flex items-center justify-center gap-1.5">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Tambah Perlengkapan Lainnya</span>
+          </button>
+        </div>
+
+        <!-- Right: Event Form & Checkout Quote -->
+        <div class="bg-white rounded-2xl p-4 border border-stone-200/80 shadow-card space-y-3.5 h-fit">
+          <h3 class="font-bold text-sm text-brand-ink border-b border-stone-100 pb-2.5">Detail Acara Pemesan</h3>
+          
+          <div class="space-y-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-stone-600 mb-1">Nama Pemesan</label>
+              <input type="text" id="cart-customer-name" oninput="saveCartMeta()" placeholder="Contoh: Ibu Siti / Bpk. Hendra" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs focus:outline-none focus:border-brand-primary" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-stone-600 mb-1">Tanggal Acara</label>
+              <input type="date" id="cart-event-date" oninput="saveCartMeta()" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs focus:outline-none focus:border-brand-primary" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-stone-600 mb-1">Lokasi / Alamat Pemasangan</label>
+              <textarea id="cart-event-address" oninput="saveCartMeta()" rows="2" placeholder="Masukkan alamat lengkap lokasi pemasangan tenda..." class="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs focus:outline-none focus:border-brand-primary"></textarea>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-stone-600 mb-1">Catatan Tambahan (Opsional)</label>
+              <input type="text" id="cart-event-notes" oninput="saveCartMeta()" placeholder="Contoh: Warna kain gold-putih, pasang H-1" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs focus:outline-none focus:border-brand-primary" />
+            </div>
+          </div>
+
+          <!-- Cost Summary -->
+          <div class="bg-stone-50 rounded-xl p-3 space-y-1.5 border border-stone-200/60">
+            <div class="flex justify-between text-xs text-stone-600">
+              <span>Jumlah Jenis Barang</span>
+              <span id="cart-summary-count" class="font-semibold">0 item</span>
+            </div>
+            <div class="flex justify-between items-center pt-1.5 border-t border-stone-200">
+              <span class="text-xs font-bold text-brand-ink">Total Estimasi Biaya</span>
+              <span id="cart-summary-total" class="text-base font-bold text-brand-primary">Rp 0</span>
+            </div>
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200/80 rounded-xl p-2.5 flex items-start gap-2 text-[11px] text-amber-900">
+            <i data-lucide="info" class="w-4 h-4 text-brand-gold shrink-0 mt-0.5"></i>
+            <span>Harga akhir, biaya transportasi, dan ketersediaan barang akan dikonfirmasi langsung oleh pemilik usaha.</span>
+          </div>
+
+          <button onclick="generateQuotePreview()" class="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 transition-all active:scale-[0.99]">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Kirim Permintaan Penawaran</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       FLOATING WHATSAPP CONSULTATION BUTTON (ABOVE BOTTOM NAV)
+  ====================================================================== -->
+  <button 
+    onclick="openDirectWhatsAppQuick()" 
+    aria-label="Konsultasi atau Pesan via WhatsApp"
+    class="fixed bottom-20 lg:bottom-6 right-4 z-30 flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-950/30 border border-emerald-400/30 transition-transform active:scale-95"
+  >
+    <i data-lucide="message-circle" class="w-5 h-5"></i>
+    <span class="text-xs font-bold pr-0.5">Konsultasi / Pesan</span>
+  </button>
+
+  <!-- =====================================================================
+       MODERN ANDROID-STYLE MOBILE BOTTOM NAVIGATION
+  ====================================================================== -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-stone-200 shadow-nav">
+    <div class="grid grid-cols-5 h-16 max-w-lg mx-auto">
+      <button onclick="navigateTo('beranda')" data-bnav="beranda" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-brand-primary transition-colors">
+        <i data-lucide="home" class="w-5 h-5"></i>
+        <span class="text-[10px] font-semibold">Beranda</span>
+      </button>
+
+      <button onclick="navigateTo('katalog')" data-bnav="katalog" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-stone-400 transition-colors">
+        <i data-lucide="layout-grid" class="w-5 h-5"></i>
+        <span class="text-[10px] font-medium">Katalog</span>
+      </button>
+
+      <button onclick="navigateTo('rencanakan')" data-bnav="rencanakan" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-stone-400 transition-colors">
+        <i data-lucide="wand-2" class="w-5 h-5"></i>
+        <span class="text-[10px] font-medium">Rencanakan</span>
+      </button>
+
+      <button onclick="navigateTo('galeri')" data-bnav="galeri" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-stone-400 transition-colors">
+        <i data-lucide="images" class="w-5 h-5"></i>
+        <span class="text-[10px] font-medium">Galeri</span>
+      </button>
+
+      <button onclick="navigateTo('keranjang')" data-bnav="keranjang" class="bottom-nav-btn relative flex flex-col items-center justify-center gap-1 text-stone-400 transition-colors">
+        <div class="relative">
+          <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+          <span id="bottom-cart-badge" class="hidden absolute -top-1.5 -right-2 min-w-[16px] h-[16px] px-1 rounded-full bg-brand-gold text-white text-[9px] font-bold flex items-center justify-center">
+            0
+          </span>
+        </div>
+        <span class="text-[10px] font-medium">Keranjang</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+       MODAL / BOTTOM SHEET 1: PRODUCT DETAIL
+  ====================================================================== -->
+  <div id="product-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="closeProductModal(event)">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl max-h-[90vh] overflow-y-auto animate-sheet shadow-2xl" onclick="event.stopPropagation()">
+      <!-- Mobile drag handle -->
+      <div class="sm:hidden flex justify-center pt-2.5 pb-1">
+        <div class="w-10 h-1 rounded-full bg-stone-300"></div>
+      </div>
+
+      <div id="product-modal-body" class="p-4 sm:p-6 space-y-4">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL / BOTTOM SHEET 2: PACKAGE CUSTOMIZER
+  ====================================================================== -->
+  <div id="package-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="closePackageModal(event)">
+    <div class="bg-white w-full sm:max-w-xl rounded-t-3xl sm:rounded-2xl max-h-[90vh] overflow-y-auto animate-sheet shadow-2xl" onclick="event.stopPropagation()">
+      <div class="sm:hidden flex justify-center pt-2.5 pb-1">
+        <div class="w-10 h-1 rounded-full bg-stone-300"></div>
+      </div>
+      <div id="package-modal-body" class="p-4 sm:p-6 space-y-4">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 3: FULLSCREEN GALLERY LIGHTBOX (WITH SWIPE SUPPORT)
+  ====================================================================== -->
+  <div id="gallery-lightbox" class="hidden fixed inset-0 z-50 bg-black/95 text-white flex flex-col justify-between p-4" ontouchstart="handleTouchStart(event)" ontouchend="handleTouchEnd(event)">
+    <div class="flex items-center justify-between max-w-4xl mx-auto w-full">
+      <span id="lightbox-counter" class="text-xs font-medium text-stone-300">1 / 8</span>
+      <button onclick="closeLightbox()" class="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <div class="relative flex-1 flex items-center justify-center max-w-4xl mx-auto w-full my-2 overflow-hidden">
+      <button onclick="prevLightbox()" class="hidden sm:flex absolute left-2 z-10 p-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white">
+        <i data-lucide="chevron-left" class="w-6 h-6"></i>
+      </button>
+
+      <img id="lightbox-img" src="" onerror="this.src=FALLBACK_IMG" alt="Preview Pemasangan" class="max-h-[62vh] w-auto object-contain rounded-xl shadow-2xl" />
+
+      <button onclick="nextLightbox()" class="hidden sm:flex absolute right-2 z-10 p-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white">
+        <i data-lucide="chevron-right" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <div class="max-w-2xl mx-auto w-full bg-white/10 backdrop-blur-md rounded-2xl p-3.5 sm:p-4 space-y-2.5 border border-white/10">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span id="lightbox-cat" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-brand-gold text-white">Kategori</span>
+          <h4 id="lightbox-title" class="font-bold text-sm sm:text-base mt-1">Judul Pemasangan</h4>
+        </div>
+        <div class="flex sm:hidden gap-1.5">
+          <button onclick="prevLightbox()" class="p-2 rounded-lg bg-white/15"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+          <button onclick="nextLightbox()" class="p-2 rounded-lg bg-white/15"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+        </div>
+      </div>
+      <p id="lightbox-desc" class="text-xs text-stone-200 leading-relaxed"></p>
+      <button onclick="consultFromGallery()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs flex items-center justify-center gap-2">
+        <i data-lucide="message-circle" class="w-4 h-4"></i>
+        <span>Tanya Konsep Serupa via WhatsApp</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL / BOTTOM SHEET 4: KONSULTASI PELANGGAN
+  ====================================================================== -->
+  <div id="consult-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="closeConsultModal(event)">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl max-h-[90vh] overflow-y-auto animate-sheet shadow-2xl" onclick="event.stopPropagation()">
+      <div class="sm:hidden flex justify-center pt-2.5 pb-1">
+        <div class="w-10 h-1 rounded-full bg-stone-300"></div>
+      </div>
+      <div class="p-4 sm:p-6 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-600">Konsultasi Gratis</span>
+            <h3 class="font-serif text-lg font-bold text-brand-ink">Tanya Jadwal & Penawaran</h3>
+          </div>
+          <button onclick="closeConsultModal()" class="p-1.5 rounded-lg bg-stone-100 text-stone-500">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="space-y-2.5">
+          <div>
+            <label class="block text-[11px] font-semibold text-stone-600 mb-1">Nama Anda</label>
+            <input type="text" id="consult-name" placeholder="Nama lengkap Anda" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs focus:outline-none focus:border-brand-primary" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-stone-600 mb-1">Jenis Acara</label>
+              <select id="consult-type" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs bg-white focus:outline-none focus:border-brand-primary">
+                <option value="Pernikahan">Pernikahan</option>
+                <option value="Khitanan">Khitanan</option>
+                <option value="Pengajian">Pengajian / Syukuran</option>
+                <option value="Acara Sekolah">Acara Sekolah</option>
+                <option value="Acara Perusahaan">Acara Perusahaan</option>
+                <option value="Lainnya">Acara Lainnya</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-stone-600 mb-1">Tanggal Acara</label>
+              <input type="date" id="consult-date" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs focus:outline-none focus:border-brand-primary" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-stone-600 mb-1">Perkiraan Tamu</label>
+              <input type="text" id="consult-guests" placeholder="Contoh: ±200 tamu" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs focus:outline-none focus:border-brand-primary" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-stone-600 mb-1">Estimasi Anggaran</label>
+              <input type="text" id="consult-budget" placeholder="Contoh: 5 - 10 Juta" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs focus:outline-none focus:border-brand-primary" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-stone-600 mb-1">Lokasi & Kebutuhan Tambahan</label>
+            <textarea id="consult-notes" rows="2" placeholder="Ceritakan lokasi acara atau konsep tenda yang diinginkan..." class="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs focus:outline-none focus:border-brand-primary"></textarea>
+          </div>
+        </div>
+
+        <button onclick="submitConsultation()" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm">
+          <i data-lucide="send" class="w-4 h-4"></i>
+          <span>Buat Pesan Konsultasi WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 5: WHATSAPP MESSAGE PREVIEW (MODE DEMO SAFE GUARD)
+  ====================================================================== -->
+  <div id="wa-preview-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="closeWaPreview(event)">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl max-h-[90vh] overflow-y-auto animate-sheet shadow-2xl" onclick="event.stopPropagation()">
+      <div class="p-4 sm:p-6 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+              <i data-lucide="message-square-text" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-sm sm:text-base text-brand-ink">Preview Pesan WhatsApp</h3>
+              <p class="text-[11px] text-stone-500">Otomatis tersusun rapi untuk dikirim ke pemilik usaha</p>
+            </div>
+          </div>
+          <button onclick="closeWaPreview()" class="p-1.5 rounded-lg bg-stone-100 text-stone-500">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div id="wa-demo-notice" class="bg-amber-50 border border-amber-200 rounded-xl p-2.5 text-[11px] text-amber-900 leading-relaxed">
+          <strong>Mode Demo Aktif:</strong> Karena nomor WhatsApp asli pemilik usaha belum dikonfigurasi, pesan ditampilkan dalam mode preview agar tidak terkirim ke nomor pihak lain.
+        </div>
+
+        <!-- Simulated WhatsApp Bubble -->
+        <div class="bg-[#EFEAE2] p-3.5 rounded-2xl border border-stone-200">
+          <div class="bg-[#D9FDD3] text-stone-800 rounded-xl p-3 shadow-xs text-xs whitespace-pre-line font-sans leading-relaxed max-h-64 overflow-y-auto" id="wa-message-text">
+            <!-- Message inserted here -->
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="copyWaMessage()" class="py-2.5 px-3 rounded-xl border border-stone-300 text-brand-ink font-semibold text-xs flex items-center justify-center gap-1.5 hover:bg-stone-50">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+            <span>Salin Teks Pesan</span>
+          </button>
+          <button id="wa-direct-btn" onclick="openRealWhatsAppIfConfigured()" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs flex items-center justify-center gap-1.5">
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+            <span id="wa-direct-label">Simulasi Terkirim</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       TOAST NOTIFICATION
+  ====================================================================== -->
+  <div id="toast-container" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 -translate-y-3">
+    <div class="bg-stone-900/95 text-white px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2 text-xs font-medium backdrop-blur-md">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+      <span id="toast-message">Berhasil ditambahkan</span>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION LOGIC (STATE, CATALOG, PACKAGES, PLANNER, CART, GALLERY)
+  ====================================================================== -->
+  <script>
+    // -------------------- STATE MANAGEMENT --------------------
+    const STORAGE_KEY = "appik_rental_tenda_cart_v1";
+    
+    let appState = {
+      currentView: "beranda",
+      catalogCategory: "all",
+      catalogSearch: "",
+      galleryCategory: "Semua",
+      lightboxIndex: 0,
+      cart: [],
+      cartMeta: {
+        customerName: "",
+        eventDate: "",
+        eventAddress: "",
+        eventNotes: ""
+      },
+      planner: {
+        step: 1,
+        eventType: "Pernikahan",
+        date: "",
+        location: "",
+        guests: 150,
+        area: 60,
+        venue: "Outdoor",
+        tentType: "tenda-dekorasi",
+        colorTheme: "Putih - Champagne Gold",
+        extras: {
+          kursi: true,
+          meja: true,
+          panggung: true,
+          sound: true,
+          lighting: true,
+          blower: true,
+          prasmanan: true,
+          karpet: false
+        },
+        recommendedItems: []
+      }
+    };
+
+    // -------------------- UTILITY HELPERS --------------------
+    function formatRupiah(num) {
+      return "Rp " + Math.round(num).toLocaleString("id-ID");
+    }
+
+    function getProductById(id) {
+      return SITE_CONFIG.products.find(p => p.id === id);
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById("toast-container");
+      const text = document.getElementById("toast-message");
+      text.textContent = msg;
+      container.classList.remove("opacity-0", "-translate-y-3");
+      container.classList.add("opacity-100", "translate-y-0");
+
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        container.classList.remove("opacity-100", "translate-y-0");
+        container.classList.add("opacity-0", "-translate-y-3");
+      }, 2400);
+    }
+
+    function refreshIcons() {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    }
+
+    // -------------------- INITIALIZATION --------------------
+    function initApp() {
+      // Apply centralized config to DOM
+      document.getElementById("header-business-name").textContent = SITE_CONFIG.business.name;
+      document.getElementById("header-tagline").textContent = SITE_CONFIG.business.tagline;
+      document.getElementById("hero-badge").textContent = SITE_CONFIG.hero.badge;
+      document.getElementById("hero-headline").textContent = SITE_CONFIG.hero.headline;
+      document.getElementById("hero-subheadline").textContent = SITE_CONFIG.hero.subheadline;
+      document.getElementById("hero-image").src = SITE_CONFIG.hero.image;
+      document.getElementById("info-business-name").textContent = SITE_CONFIG.business.name;
+      document.getElementById("info-service-area").textContent = SITE_CONFIG.business.serviceArea;
+      document.getElementById("info-address").textContent = SITE_CONFIG.business.address;
+      document.getElementById("info-hours").textContent = SITE_CONFIG.business.operatingHours;
+
+      // Set default tomorrow date for convenience
+      const tomorrow = new Date(Date.now() + 86400000 * 7).toISOString().split("T")[0];
+      appState.planner.date = tomorrow;
+      document.getElementById("plan-date").value = tomorrow;
+      document.getElementById("consult-date").value = tomorrow;
+
+      // Load cart from localStorage
+      loadCartFromStorage();
+
+      // Render initial views
+      renderHomeSections();
+      renderCatalogCategories();
+      renderCatalogProducts();
+      renderAllPackages();
+      initPlannerUI();
+      renderGalleryFilters();
+      renderGalleryGrid();
+      renderCartView();
+      updateCartBadges();
+      updateNavHighlight("beranda");
+      refreshIcons();
+    }
+
+    // -------------------- NAVIGATION --------------------
+    function navigateTo(viewName) {
+      appState.currentView = viewName;
+      const views = ["beranda", "katalog", "paket", "rencanakan", "galeri", "keranjang"];
+      views.forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) {
+          if (v === viewName) {
+            el.classList.remove("hidden");
+          } else {
+            el.classList.add("hidden");
+          }
+        }
+      });
+
+      updateNavHighlight(viewName);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      refreshIcons();
+    }
+
+    function updateNavHighlight(activeView) {
+      // Bottom Nav (Mobile)
+      document.querySelectorAll(".bottom-nav-btn").forEach(btn => {
+        const target = btn.getAttribute("data-bnav");
+        const isActive = target === activeView || (activeView === "paket" && target === "katalog");
+        btn.classList.toggle("text-brand-gold", isActive);
+        btn.classList.toggle("text-stone-400", !isActive);
+      });
+
+      // Top Desktop Nav
+      document.querySelectorAll(".desktop-nav-btn").forEach(btn => {
+        const target = btn.getAttribute("data-nav");
+        const isActive = target === activeView;
+        btn.classList.toggle("bg-brand-gold", isActive);
+        btn.classList.toggle("text-brand-dark", isActive);
+        btn.classList.toggle("font-bold", isActive);
+        btn.classList.toggle("shadow-xs", isActive);
+        btn.classList.toggle("text-stone-300", !isActive);
+      });
+    }
+
+    // -------------------- BERANDA RENDERING --------------------
+    function renderHomeSections() {
+      // 1. Horizontal Category Cards
+      const catContainer = document.getElementById("home-categories-scroll");
+      catContainer.innerHTML = SITE_CONFIG.categories
+        .filter(c => c.id !== "all")
+        .map(cat => `
+          <button onclick="selectCategoryFromHome('${cat.id}')" class="shrink-0 w-24 sm:w-28 bg-white rounded-xl p-1.5 border border-stone-100 shadow-card text-center group hover:border-brand-primary/40 transition-all">
+            <div class="w-full h-16 sm:h-20 rounded-lg overflow-hidden bg-stone-100 mb-1.5">
+              <img src="${cat.image}" onerror="this.src=FALLBACK_IMG" alt="${cat.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            </div>
+            <p class="text-[11px] font-semibold text-brand-ink line-clamp-1">${cat.name}</p>
+          </button>
+        `).join("");
+
+      // 2. Featured Packages (Top 3)
+      const pkgContainer = document.getElementById("home-packages-grid");
+      pkgContainer.innerHTML = SITE_CONFIG.packages.slice(0, 3).map(pkg => buildPackageCardHTML(pkg)).join("");
+
+      // 3. Popular Products (2-col mobile grid)
+      const popContainer = document.getElementById("home-popular-grid");
+      const popularItems = SITE_CONFIG.products.filter(p => p.popular).slice(0, 6);
+      popContainer.innerHTML = popularItems.map(p => buildProductCardHTML(p)).join("");
+
+      // 4. Gallery Preview (4 items)
+      const galContainer = document.getElementById("home-gallery-preview");
+      galContainer.innerHTML = SITE_CONFIG.gallery.slice(0, 4).map((item, idx) => `
+        <button onclick="openLightbox(${idx})" class="relative aspect-square rounded-xl overflow-hidden bg-stone-200 group text-left shadow-card">
+          <img src="${item.image}" onerror="this.src=FALLBACK_IMG" alt="${item.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+          <div class="absolute bottom-2 left-2 right-2">
+            <span class="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-brand-gold/90 text-white">${item.category}</span>
+            <p class="text-[11px] font-semibold text-white line-clamp-1 mt-0.5">${item.title}</p>
+          </div>
+        </button>
+      `).join("");
+    }
+
+    function selectCategoryFromHome(catId) {
+      appState.catalogCategory = catId;
+      navigateTo("katalog");
+      renderCatalogCategories();
+      renderCatalogProducts();
+    }
+
+    // -------------------- PRODUCT CARD & CATALOG --------------------
+    function buildProductCardHTML(product) {
+      return `
+        <div class="bg-white rounded-2xl border border-stone-200/75 shadow-card overflow-hidden flex flex-col justify-between group">
+          <div onclick="openProductDetail('${product.id}')" class="cursor-pointer">
+            <div class="relative aspect-[4/3] bg-stone-100 overflow-hidden">
+              <img 
+                src="${product.images[0]}" 
+                onerror="this.src=FALLBACK_IMG" 
+                alt="${product.name}" 
+                loading="lazy" 
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-black/60 backdrop-blur-xs text-white text-[10px] font-medium">
+                ${product.categoryLabel}
+              </span>
+            </div>
+            <div class="p-2.5 sm:p-3 space-y-1">
+              <h4 class="font-bold text-xs sm:text-sm text-brand-ink line-clamp-2 leading-snug min-h-[2.25rem]">
+                ${product.name}
+              </h4>
+              <div class="pt-0.5">
+                <p class="text-xs sm:text-sm font-bold text-brand-primary">
+                  ${formatRupiah(product.price)}
+                  <span class="text-[10px] font-normal text-stone-500">${product.unit}</span>
+                </p>
+                <p class="text-[10px] text-stone-400">Min. sewa ${product.minQty} ${product.unit.replace('/ ', '')}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-2.5 pb-2.5 sm:px-3 sm:pb-3 flex items-center gap-1.5">
+            <button onclick="openProductDetail('${product.id}')" class="flex-1 py-2 px-2 rounded-xl border border-stone-200 text-stone-600 hover:bg-stone-50 text-[11px] font-semibold transition-colors">
+              Detail
+            </button>
+            <button onclick="quickAddToCart('${product.id}')" class="py-2 px-3 rounded-xl bg-brand-primary hover:bg-brand-dark text-white text-[11px] font-semibold flex items-center justify-center gap-1 shadow-xs transition-colors" aria-label="Tambah ke keranjang">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              <span>Sewa</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCatalogCategories() {
+      const container = document.getElementById("catalog-category-pills");
+      container.innerHTML = SITE_CONFIG.categories.map(cat => {
+        const active = appState.catalogCategory === cat.id;
+        return `
+          <button 
+            onclick="setCatalogCategory('${cat.id}')"
+            class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${
+              active 
+                ? "bg-brand-primary text-white shadow-xs" 
+                : "bg-white text-stone-600 border border-stone-200 hover:border-brand-primary/40"
+            }"
+          >
+            ${cat.name}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function setCatalogCategory(catId) {
+      appState.catalogCategory = catId;
+      renderCatalogCategories();
+      renderCatalogProducts();
+    }
+
+    function handleCatalogSearch(val) {
+      appState.catalogSearch = val.trim().toLowerCase();
+      const clearBtn = document.getElementById("catalog-clear-search");
+      clearBtn.classList.toggle("hidden", !val);
+      renderCatalogProducts();
+    }
+
+    function clearCatalogSearch() {
+      document.getElementById("catalog-search-input").value = "";
+      handleCatalogSearch("");
+    }
+
+    function resetCatalogFilters() {
+      appState.catalogCategory = "all";
+      clearCatalogSearch();
+      renderCatalogCategories();
+    }
+
+    function renderCatalogProducts() {
+      const grid = document.getElementById("catalog-products-grid");
+      const emptyState = document.getElementById("catalog-empty-state");
+      const countLabel = document.getElementById("catalog-result-count");
+
+      const filtered = SITE_CONFIG.products.filter(p => {
+        const matchCat = appState.catalogCategory === "all" || p.category === appState.catalogCategory;
+        const matchQuery = !appState.catalogSearch || 
+          p.name.toLowerCase().includes(appState.catalogSearch) || 
+          p.categoryLabel.toLowerCase().includes(appState.catalogSearch) ||
+          p.description.toLowerCase().includes(appState.catalogSearch);
+        return matchCat && matchQuery;
+      });
+
+      countLabel.textContent = `Menampilkan ${filtered.length} perlengkapan`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+      } else {
+        emptyState.classList.add("hidden");
+        grid.innerHTML = filtered.map(p => buildProductCardHTML(p)).join("");
+      }
+      refreshIcons();
+    }
+
+    // -------------------- PRODUCT DETAIL BOTTOM SHEET --------------------
+    let activeDetailState = { productId: null, qty: 1, variant: "", imgIndex: 0 };
+
+    function openProductDetail(productId) {
+      const product = getProductById(productId);
+      if (!product) return;
+
+      activeDetailState = {
+        productId: product.id,
+        qty: product.minQty || 1,
+        variant: product.variants ? product.variants[0] : "Standar",
+        imgIndex: 0
+      };
+
+      renderProductDetailBody();
+      document.getElementById("product-modal").classList.remove("hidden");
+      refreshIcons();
+    }
+
+    function renderProductDetailBody() {
+      const product = getProductById(activeDetailState.productId);
+      const related = SITE_CONFIG.products
+        .filter(p => p.id !== product.id && (p.category === product.category || p.popular))
+        .slice(0, 3);
+
+      const subtotal = product.price * activeDetailState.qty;
+
+      const body = document.getElementById("product-modal-body");
+      body.innerHTML = `
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-brand-light text-brand-primary">${product.categoryLabel}</span>
+            <h3 class="font-bold text-base sm:text-lg text-brand-ink mt-1">${product.name}</h3>
+          </div>
+          <button onclick="closeProductModal()" class="p-1.5 rounded-lg bg-stone-100 text-stone-500 hover:text-stone-800">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Product Photo Gallery -->
+        <div class="space-y-2">
+          <div class="aspect-[16/10] rounded-2xl overflow-hidden bg-stone-100">
+            <img src="${product.images[activeDetailState.imgIndex]}" onerror="this.src=FALLBACK_IMG" alt="${product.name}" class="w-full h-full object-cover" />
+          </div>
+          ${product.images.length > 1 ? `
+            <div class="flex gap-2">
+              ${product.images.map((img, i) => `
+                <button onclick="switchDetailImg(${i})" class="w-14 h-14 rounded-xl overflow-hidden border-2 ${i === activeDetailState.imgIndex ? 'border-brand-primary' : 'border-transparent opacity-60'}">
+                  <img src="${img}" onerror="this.src=FALLBACK_IMG" class="w-full h-full object-cover" />
+                </button>
+              `).join("")}
+            </div>
+          ` : ""}
+        </div>
+
+        <div class="flex items-baseline justify-between bg-stone-50 p-3 rounded-xl border border-stone-200/70">
+          <div>
+            <span class="text-[11px] text-stone-500 block">Harga Estimasi Sewa</span>
+            <span class="text-base sm:text-lg font-bold text-brand-primary">${formatRupiah(product.price)}</span>
+            <span class="text-xs text-stone-500">${product.unit}</span>
+          </div>
+          <span class="text-[11px] text-stone-500">Min. ${product.minQty} ${product.unit.replace('/ ', '')}</span>
+        </div>
+
+        <p class="text-xs text-stone-600 leading-relaxed">${product.description}</p>
+
+        <!-- Variant Selection -->
+        ${product.variants && product.variants.length ? `
+          <div class="space-y-1.5">
+            <label class="block text-xs font-bold text-brand-ink">Pilih Variasi / Warna:</label>
+            <div class="flex flex-wrap gap-1.5">
+              ${product.variants.map(v => `
+                <button onclick="selectDetailVariant('${v}')" class="px-3 py-1.5 rounded-xl text-xs font-medium border transition-all ${
+                  activeDetailState.variant === v 
+                    ? "bg-brand-primary text-white border-brand-primary" 
+                    : "bg-white text-stone-600 border-stone-200 hover:border-brand-primary"
+                }">
+                  ${v}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        ` : ""}
+
+        <!-- Quantity & Subtotal -->
+        <div class="flex items-center justify-between pt-2 border-t border-stone-100">
+          <div>
+            <span class="text-xs font-bold text-brand-ink block">Jumlah Sewa</span>
+            <span class="text-[11px] text-stone-500">Estimasi: <strong class="text-brand-primary">${formatRupiah(subtotal)}</strong></span>
+          </div>
+          <div class="flex items-center gap-2 bg-stone-100 p-1 rounded-xl">
+            <button onclick="adjustDetailQty(-1)" class="w-8 h-8 rounded-lg bg-white text-brand-ink font-bold flex items-center justify-center shadow-2xs">-</button>
+            <input type="number" value="${activeDetailState.qty}" min="1" onchange="setDetailQty(this.value)" class="w-12 text-center bg-transparent font-bold text-sm focus:outline-none" />
+            <button onclick="adjustDetailQty(1)" class="w-8 h-8 rounded-lg bg-brand-primary text-white font-bold flex items-center justify-center shadow-2xs">+</button>
+          </div>
+        </div>
+
+        <button onclick="confirmAddDetailToCart()" class="w-full py-3.5 px-4 rounded-xl bg-brand-primary hover:bg-brand-dark text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition-colors">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span>Tambah ke Keranjang • ${formatRupiah(subtotal)}</span>
+        </button>
+
+        <!-- Related Products -->
+        <div class="pt-2 border-t border-stone-100 space-y-2">
+          <p class="text-xs font-bold text-brand-ink">Perlengkapan Terkait</p>
+          <div class="grid grid-cols-3 gap-2">
+            ${related.map(rel => `
+              <button onclick="openProductDetail('${rel.id}')" class="text-left bg-stone-50 rounded-xl p-1.5 border border-stone-200/70 hover:border-brand-primary/40">
+                <img src="${rel.images[0]}" onerror="this.src=FALLBACK_IMG" class="w-full aspect-square object-cover rounded-lg mb-1" />
+                <p class="text-[10px] font-semibold text-brand-ink line-clamp-1">${rel.name}</p>
+                <p class="text-[10px] font-bold text-brand-primary">${formatRupiah(rel.price)}</p>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `;
+      refreshIcons();
+    }
+
+    function switchDetailImg(idx) {
+      activeDetailState.imgIndex = idx;
+      renderProductDetailBody();
+    }
+
+    function selectDetailVariant(variant) {
+      activeDetailState.variant = variant;
+      renderProductDetailBody();
+    }
+
+    function adjustDetailQty(delta) {
+      const prod = getProductById(activeDetailState.productId);
+      const step = prod.unit.includes("m²") ? 6 : 1;
+      activeDetailState.qty = Math.max(1, activeDetailState.qty + delta * step);
+      renderProductDetailBody();
+    }
+
+    function setDetailQty(val) {
+      activeDetailState.qty = Math.max(1, parseInt(val) || 1);
+      renderProductDetailBody();
+    }
+
+    function confirmAddDetailToCart() {
+      addItemToCart(activeDetailState.productId, activeDetailState.qty, activeDetailState.variant);
+      closeProductModal();
+    }
+
+    function closeProductModal(e) {
+      if (!e || e.target.id === "product-modal") {
+        document.getElementById("product-modal").classList.add("hidden");
+      }
+    }
+
+    // -------------------- PACKAGES & CUSTOMIZER --------------------
+    function calculatePackageTotal(pkgItems) {
+      return pkgItems.reduce((sum, item) => {
+        const p = getProductById(item.productId);
+        return sum + (p ? p.price * item.qty : 0);
+      }, 0);
+    }
+
+    function buildPackageCardHTML(pkg) {
+      const total = calculatePackageTotal(pkg.items);
+      const previewItems = pkg.items.slice(0, 4).map(item => {
+        const p = getProductById(item.productId);
+        return p ? `${p.name} (${item.qty} ${p.unit.replace('/ ', '')})` : "";
+      }).filter(Boolean);
+
+      return `
+        <div class="bg-white rounded-2xl border border-stone-200/80 shadow-card overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="relative h-36 sm:h-40 bg-stone-100">
+              <img src="${pkg.image}" onerror="this.src=FALLBACK_IMG" alt="${pkg.name}" loading="lazy" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-brand-gold text-white text-[10px] font-bold">
+                ${pkg.tag}
+              </span>
+              <div class="absolute bottom-2.5 left-3 right-3 text-white">
+                <h4 class="font-bold text-sm sm:text-base leading-tight">${pkg.name}</h4>
+                <p class="text-[11px] text-stone-200 line-clamp-1">${pkg.subtitle}</p>
+              </div>
+            </div>
+
+            <div class="p-3.5 space-y-2">
+              <p class="text-[11px] font-bold text-stone-500 uppercase tracking-wider">Termasuk Perlengkapan:</p>
+              <ul class="space-y-1">
+                ${previewItems.map(txt => `
+                  <li class="text-xs text-stone-600 flex items-center gap-1.5">
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-brand-primary shrink-0"></i>
+                    <span class="truncate">${txt}</span>
+                  </li>
+                `).join("")}
+                ${pkg.items.length > 4 ? `<li class="text-[11px] font-semibold text-brand-primary pl-5">+ ${pkg.items.length - 4} perlengkapan lainnya...</li>` : ""}
+              </ul>
+            </div>
+          </div>
+
+          <div class="px-3.5 pb-3.5 pt-2 border-t border-stone-100 flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] text-stone-400 block">Estimasi Mulai</span>
+              <span class="text-sm font-bold text-brand-primary">${formatRupiah(total)}</span>
+            </div>
+            <button onclick="openPackageCustomizer('${pkg.id}')" class="px-3.5 py-2 rounded-xl bg-brand-primary hover:bg-brand-dark text-white text-xs font-semibold transition-colors">
+              Pilih & Sesuaikan
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAllPackages() {
+      const container = document.getElementById("all-packages-grid");
+      container.innerHTML = SITE_CONFIG.packages.map(pkg => buildPackageCardHTML(pkg)).join("");
+    }
+
+    let activePkgCustom = { pkgId: null, items: [] };
+
+    function openPackageCustomizer(pkgId) {
+      const pkg = SITE_CONFIG.packages.find(p => p.id === pkgId);
+      if (!pkg) return;
+
+      activePkgCustom = {
+        pkgId: pkg.id,
+        items: pkg.items.map(i => ({ ...i }))
+      };
+
+      renderPackageCustomizerBody();
+      document.getElementById("package-modal").classList.remove("hidden");
+      refreshIcons();
+    }
+
+    function renderPackageCustomizerBody() {
+      const pkg = SITE_CONFIG.packages.find(p => p.id === activePkgCustom.pkgId);
+      const total = calculatePackageTotal(activePkgCustom.items);
+
+      // Products not currently in this package so user can add more
+      const availableToAdd = SITE_CONFIG.products.filter(
+        p => !activePkgCustom.items.some(item => item.productId === p.id)
+      );
+
+      const body = document.getElementById("package-modal-body");
+      body.innerHTML = `
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-brand-goldLight text-brand-gold">Sesuaikan Paket</span>
+            <h3 class="font-bold text-base sm:text-lg text-brand-ink mt-1">${pkg.name}</h3>
+            <p class="text-xs text-stone-500">Tambah, kurangi, atau hapus perlengkapan sesuai kebutuhan Anda</p>
+          </div>
+          <button onclick="closePackageModal()" class="p-1.5 rounded-lg bg-stone-100 text-stone-500">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="divide-y divide-stone-100 border border-stone-200 rounded-xl overflow-hidden">
+          ${activePkgCustom.items.map((item, idx) => {
+            const p = getProductById(item.productId);
+            if (!p) return "";
+            return `
+              <div class="p-2.5 bg-white flex items-center justify-between gap-2">
+                <div class="min-w-0 flex-1">
+                  <p class="text-xs font-bold text-brand-ink truncate">${p.name}</p>
+                  <p class="text-[11px] text-stone-500">${formatRupiah(p.price)} ${p.unit}</p>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button onclick="adjustPkgItemQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-stone-100 font-bold text-xs">-</button>
+                  <span class="w-9 text-center text-xs font-bold">${item.qty}</span>
+                  <button onclick="adjustPkgItemQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-brand-light text-brand-primary font-bold text-xs">+</button>
+                  <button onclick="removePkgItem(${idx})" class="p-1.5 text-red-500 hover:bg-red-50 rounded-lg ml-1" aria-label="Hapus">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        <!-- Add extra item to package -->
+        ${availableToAdd.length > 0 ? `
+          <div class="flex items-center gap-2">
+            <select id="pkg-add-select" class="flex-1 px-3 py-2 rounded-xl border border-stone-200 text-xs bg-white focus:outline-none">
+              ${availableToAdd.map(p => `<option value="${p.id}">+ ${p.name} (${formatRupiah(p.price)}${p.unit})</option>`).join("")}
+            </select>
+            <button onclick="addItemToPkgCustom()" class="px-3 py-2 rounded-xl bg-stone-800 text-white text-xs font-semibold shrink-0">
+              Tambah
+            </button>
+          </div>
+        ` : ""}
+
+        <div class="bg-brand-light/70 p-3 rounded-xl flex items-center justify-between border border-emerald-200">
+          <span class="text-xs font-bold text-brand-ink">Total Estimasi Paket</span>
+          <span class="text-base font-bold text-brand-primary">${formatRupiah(total)}</span>
+        </div>
+
+        <button onclick="applyCustomizedPackageToCart()" class="w-full py-3.5 px-4 rounded-xl bg-brand-primary hover:bg-brand-dark text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span>Masukkan Paket ke Keranjang</span>
+        </button>
+      `;
+      refreshIcons();
+    }
+
+    function adjustPkgItemQty(idx, delta) {
+      const item = activePkgCustom.items[idx];
+      const p = getProductById(item.productId);
+      const step = p && p.unit.includes("m²") ? 6 : (p && p.minQty >= 20 ? 10 : 1);
+      item.qty = Math.max(1, item.qty + delta * step);
+      renderPackageCustomizerBody();
+    }
+
+    function removePkgItem(idx) {
+      if (activePkgCustom.items.length <= 1) {
+        showToast("Minimal sisakan 1 perlengkapan dalam paket");
+        return;
+      }
+      activePkgCustom.items.splice(idx, 1);
+      renderPackageCustomizerBody();
+    }
+
+    function addItemToPkgCustom() {
+      const select = document.getElementById("pkg-add-select");
+      if (!select || !select.value) return;
+      const p = getProductById(select.value);
+      activePkgCustom.items.push({ productId: p.id, qty: p.minQty || 1 });
+      renderPackageCustomizerBody();
+    }
+
+    function applyCustomizedPackageToCart() {
+      activePkgCustom.items.forEach(item => {
+        const p = getProductById(item.productId);
+        if (p) {
+          addItemToCart(p.id, item.qty, p.variants ? p.variants[0] : "Standar", true);
+        }
+      });
+      closePackageModal();
+      showToast("Paket berhasil dimasukkan ke keranjang!");
+      navigateTo("keranjang");
+    }
+
+    function closePackageModal(e) {
+      if (!e || e.target.id === "package-modal") {
+        document.getElementById("package-modal").classList.add("hidden");
+      }
+    }
+
+    // -------------------- INTERACTIVE 5-STEP EVENT PLANNER --------------------
+    const PLANNER_EVENT_TYPES = [
+      { id: "Pernikahan", icon: "heart", desc: "Akad & Resepsi" },
+      { id: "Khitanan", icon: "star", desc: "Walimatul Khitan" },
+      { id: "Pengajian", icon: "book-open", desc: "Syukuran / Majelis" },
+      { id: "Acara Sekolah", icon: "graduation-cap", desc: "Wisuda / Pentas" },
+      { id: "Acara Perusahaan", icon: "briefcase", desc: "Gathering / Launching" },
+      { id: "Acara Lainnya", icon: "calendar", desc: "Ulang Tahun / Bazar" }
+    ];
+
+    const PLANNER_TENTS = [
+      { id: "tenda-tarub", name: "Tenda Sederhana (Tarub)", priceNote: "Rp 25.000/m²", image: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=400&q=75" },
+      { id: "tenda-dekorasi", name: "Tenda Dekorasi Serut", priceNote: "Rp 45.000/m²", image: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=400&q=75" },
+      { id: "tenda-premium", name: "Tenda Dekorasi + Pelaminan", priceNote: "Paket Lengkap", image: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=75" },
+      { id: "tenda-roder", name: "Tenda Roder VIP", priceNote: "Rp 85.000/m²", image: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=400&q=75" }
+    ];
+
+    const PLANNER_COLORS = [
+      { name: "Putih - Champagne Gold", swatch: "bg-amber-300" },
+      { name: "Putih - Sage Green", swatch: "bg-emerald-600" },
+      { name: "Full Putih Klasik", swatch: "bg-stone-100 border border-stone-300" },
+      { name: "Putih - Maroon", swatch: "bg-rose-800" },
+      { name: "Dusty Pink - Silver", swatch: "bg-pink-300" }
+    ];
+
+    const PLANNER_EXTRAS_META = [
+      { key: "kursi", label: "Kursi Tamu (Futura / Tiffany)", icon: "armchair" },
+      { key: "meja", label: "Meja Prasmanan & Tamu", icon: "table" },
+      { key: "panggung", label: "Panggung Pelaminan / Hiburan", icon: "layers" },
+      { key: "sound", label: "Sound System & Mic", icon: "volume-2" },
+      { key: "lighting", label: "Lighting Dekor & Sorot", icon: "lightbulb" },
+      { key: "blower", label: "Kipas Blower Embun", icon: "wind" },
+      { key: "prasmanan", label: "Peralatan Prasmanan", icon: "utensils" },
+      { key: "karpet", label: "Karpet Jalan & Area", icon: "square" }
+    ];
+
+    function initPlannerUI() {
+      renderPlannerStep1();
+      renderPlannerStep3();
+      renderPlannerStep4();
+    }
+
+    function renderPlannerStep1() {
+      const container = document.getElementById("planner-event-types");
+      container.innerHTML = PLANNER_EVENT_TYPES.map(ev => {
+        const selected = appState.planner.eventType === ev.id;
+        return `
+          <button type="button" onclick="selectPlannerEvent('${ev.id}')" class="p-3 rounded-xl border text-left transition-all flex items-start gap-2.5 ${
+            selected 
+              ? "bg-brand-light border-brand-primary ring-1 ring-brand-primary" 
+              : "bg-white border-stone-200 hover:border-brand-primary/40"
+          }">
+            <div class="w-8 h-8 rounded-lg ${selected ? 'bg-brand-primary text-white' : 'bg-stone-100 text-stone-600'} flex items-center justify-center shrink-0">
+              <i data-lucide="${ev.icon}" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-brand-ink">${ev.id}</p>
+              <p class="text-[10px] text-stone-500">${ev.desc}</p>
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectPlannerEvent(typeId) {
+      appState.planner.eventType = typeId;
+      renderPlannerStep1();
+      refreshIcons();
+    }
+
+    function syncPlannerGuests(val) {
+      appState.planner.guests = parseInt(val);
+      document.getElementById("plan-guests-display").textContent = val;
+      // Auto suggest area size (roughly 0.45 m2 per guest)
+      const suggestedArea = Math.max(24, Math.round((appState.planner.guests * 0.45) / 6) * 6);
+      appState.planner.area = suggestedArea;
+      document.getElementById("plan-area").value = suggestedArea;
+    }
+
+    function setPlanVenue(venue) {
+      appState.planner.venue = venue;
+      ["Outdoor", "Indoor"].forEach(v => {
+        const btn = document.getElementById(`venue-btn-${v}`);
+        if (v === venue) {
+          btn.className = "venue-btn py-2.5 px-2 rounded-xl border text-xs font-semibold transition-all bg-brand-primary text-white border-brand-primary";
+        } else {
+          btn.className = "venue-btn py-2.5 px-2 rounded-xl border text-xs font-semibold transition-all bg-white text-stone-600 border-stone-200";
+        }
+      });
+    }
+
+    function renderPlannerStep3() {
+      const tentContainer = document.getElementById("planner-tent-cards");
+      tentContainer.innerHTML = PLANNER_TENTS.map(t => {
+        const active = appState.planner.tentType === t.id;
+        return `
+          <button type="button" onclick="selectPlannerTent('${t.id}')" class="rounded-xl border overflow-hidden text-left transition-all ${
+            active ? "border-brand-primary ring-2 ring-brand-primary/30 bg-brand-light/40" : "border-stone-200 bg-white"
+          }">
+            <img src="${t.image}" onerror="this.src=FALLBACK_IMG" class="w-full h-24 object-cover" />
+            <div class="p-2.5">
+              <p class="text-xs font-bold text-brand-ink leading-tight">${t.name}</p>
+              <p class="text-[11px] font-semibold text-brand-primary mt-0.5">${t.priceNote}</p>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      const colorContainer = document.getElementById("planner-color-themes");
+      colorContainer.innerHTML = PLANNER_COLORS.map(c => {
+        const active = appState.planner.colorTheme === c.name;
+        return `
+          <button type="button" onclick="selectPlannerColor('${c.name}')" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-medium transition-all ${
+            active ? "border-brand-primary bg-brand-light text-brand-primary font-bold" : "border-stone-200 bg-white text-stone-600"
+          }">
+            <span class="w-3.5 h-3.5 rounded-full ${c.swatch}"></span>
+            <span>${c.name}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectPlannerTent(id) {
+      appState.planner.tentType = id;
+      renderPlannerStep3();
+    }
+
+    function selectPlannerColor(colorName) {
+      appState.planner.colorTheme = colorName;
+      renderPlannerStep3();
+    }
+
+    function renderPlannerStep4() {
+      const container = document.getElementById("planner-extras-list");
+      container.innerHTML = PLANNER_EXTRAS_META.map(ex => {
+        const checked = appState.planner.extras[ex.key];
+        return `
+          <button type="button" onclick="togglePlannerExtra('${ex.key}')" class="p-3 rounded-xl border flex items-center justify-between transition-all ${
+            checked ? "border-brand-primary bg-brand-light/60" : "border-stone-200 bg-white"
+          }">
+            <div class="flex items-center gap-2.5">
+              <div class="w-7 h-7 rounded-lg ${checked ? 'bg-brand-primary text-white' : 'bg-stone-100 text-stone-500'} flex items-center justify-center">
+                <i data-lucide="${ex.icon}" class="w-3.5 h-3.5"></i>
+              </div>
+              <span class="text-xs font-semibold text-brand-ink">${ex.label}</span>
+            </div>
+            <div class="w-5 h-5 rounded-md flex items-center justify-center ${checked ? 'bg-brand-primary text-white' : 'border border-stone-300'}">
+              ${checked ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function togglePlannerExtra(key) {
+      appState.planner.extras[key] = !appState.planner.extras[key];
+      renderPlannerStep4();
+      refreshIcons();
+    }
+
+    function changePlannerStep(delta) {
+      // Save step 2 inputs before moving
+      if (appState.planner.step === 2) {
+        appState.planner.date = document.getElementById("plan-date").value;
+        appState.planner.location = document.getElementById("plan-location").value;
+        appState.planner.area = Math.max(18, parseInt(document.getElementById("plan-area").value) || 60);
+      }
+
+      const nextStep = Math.min(5, Math.max(1, appState.planner.step + delta));
+      appState.planner.step = nextStep;
+
+      if (nextStep === 5) {
+        computePlannerRecommendations();
+      }
+
+      // Update UI steps visibility & progress bar
+      for (let i = 1; i <= 5; i++) {
+        document.getElementById(`planner-step-${i}`).classList.toggle("hidden", i !== nextStep);
+        const prog = document.getElementById(`prog-${i}`);
+        prog.classList.toggle("bg-brand-primary", i <= nextStep);
+        prog.classList.toggle("bg-stone-200", i > nextStep);
+      }
+
+      document.getElementById("planner-step-badge").textContent = `Tahap ${nextStep} / 5`;
+      document.getElementById("planner-prev-btn").classList.toggle("hidden", nextStep === 1);
+      
+      const nextBtn = document.getElementById("planner-next-btn");
+      if (nextStep === 5) {
+        nextBtn.classList.add("hidden");
+      } else {
+        nextBtn.classList.remove("hidden");
+        document.getElementById("planner-next-label").textContent = nextStep === 4 ? "Lihat Estimasi" : "Lanjut";
+      }
+
+      refreshIcons();
+    }
+
+    function computePlannerRecommendations() {
+      const p = appState.planner;
+      const recs = [];
+      const area = p.area;
+      const guests = p.guests;
+
+      // 1. Tent & Pelaminan Recommendation (only if Outdoor or explicitly needed)
+      if (p.venue === "Outdoor") {
+        if (p.tentType === "tenda-tarub") {
+          recs.push({ productId: "prd-02", qty: area, variant: p.colorTheme });
+        } else if (p.tentType === "tenda-roder") {
+          recs.push({ productId: "prd-03", qty: Math.max(50, area), variant: p.colorTheme });
+        } else {
+          recs.push({ productId: "prd-01", qty: area, variant: p.colorTheme });
+        }
+      }
+
+      if (p.tentType === "tenda-premium" || p.eventType === "Pernikahan" || p.eventType === "Khitanan") {
+        recs.push({ productId: "prd-05", qty: 1, variant: p.colorTheme });
+      }
+
+      // 2. Extras Calculation based on Guest Count & Area
+      if (p.extras.kursi) {
+        const chairId = (p.tentType === "tenda-roder" || p.tentType === "tenda-premium") ? "prd-07" : "prd-06";
+        const chairQty = Math.ceil((guests * 0.7) / 10) * 10;
+        recs.push({ productId: chairId, qty: Math.max(20, chairQty), variant: p.colorTheme });
+      }
+
+      if (p.extras.meja) {
+        const tableQty = Math.max(2, Math.ceil(guests / 75));
+        recs.push({ productId: "prd-08", qty: tableQty, variant: "Ukuran 180x80 cm" });
+      }
+
+      if (p.extras.panggung) {
+        const stageArea = guests >= 300 ? 24 : 18;
+        recs.push({ productId: "prd-09", qty: stageArea, variant: "Tinggi 40 cm + Karpet" });
+      }
+
+      if (p.extras.sound) {
+        const soundVariant = guests >= 300 ? "Paket Resepsi (3000W)" : "Paket Akad / Pengajian (1500W)";
+        recs.push({ productId: "prd-10", qty: 1, variant: soundVariant });
+      }
+
+      if (p.extras.lighting) {
+        recs.push({ productId: "prd-11", qty: 1, variant: "Warm White Ambience" });
+      }
+
+      if (p.extras.blower) {
+        const blowerQty = Math.max(1, Math.ceil(area / 36));
+        recs.push({ productId: "prd-12", qty: blowerQty, variant: "Tangki 45 Liter (Standar)" });
+      }
+
+      if (p.extras.prasmanan) {
+        const setQty = Math.max(1, Math.ceil(guests / 100));
+        recs.push({ productId: "prd-13", qty: setQty, variant: "Set 100 Porsi" });
+      }
+
+      if (p.extras.karpet) {
+        recs.push({ productId: "prd-14", qty: Math.max(18, Math.round(area * 0.5)), variant: "Merah Marun" });
+      }
+
+      appState.planner.recommendedItems = recs;
+      renderPlannerStep5();
+    }
+
+    function renderPlannerStep5() {
+      const p = appState.planner;
+      document.getElementById("planner-summary-meta").innerHTML = `
+        Acara <strong>${p.eventType}</strong> (${p.venue}) • Estimasi <strong>${p.guests} Tamu</strong> • Luas Area <strong>${p.area} m²</strong> • Tema <strong>${p.colorTheme}</strong>
+      `;
+
+      const listEl = document.getElementById("planner-recommendation-items");
+      let total = 0;
+
+      listEl.innerHTML = p.recommendedItems.map((item, idx) => {
+        const prod = getProductById(item.productId);
+        if (!prod) return "";
+        const sub = prod.price * item.qty;
+        total += sub;
+        return `
+          <div class="p-3 flex items-center justify-between gap-2">
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-bold text-brand-ink truncate">${prod.name}</p>
+              <p class="text-[11px] text-stone-500">${formatRupiah(prod.price)} ${prod.unit} • <span class="text-brand-primary font-semibold">${formatRupiah(sub)}</span></p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="adjustPlannerRecQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-stone-100 font-bold text-xs">-</button>
+              <span class="w-9 text-center text-xs font-bold">${item.qty}</span>
+              <button onclick="adjustPlannerRecQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-brand-light text-brand-primary font-bold text-xs">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("planner-total-price").textContent = formatRupiah(total);
+    }
+
+    function adjustPlannerRecQty(idx, delta) {
+      const item = appState.planner.recommendedItems[idx];
+      const prod = getProductById(item.productId);
+      const step = prod && prod.unit.includes("m²") ? 6 : (prod && prod.minQty >= 20 ? 10 : 1);
+      item.qty = Math.max(1, item.qty + delta * step);
+      renderPlannerStep5();
+    }
+
+    function applyPlannerToCart() {
+      appState.planner.recommendedItems.forEach(item => {
+        addItemToCart(item.productId, item.qty, item.variant, true);
+      });
+
+      if (appState.planner.date) {
+        appState.cartMeta.eventDate = appState.planner.date;
+        document.getElementById("cart-event-date").value = appState.planner.date;
+      }
+      if (appState.planner.location) {
+        appState.cartMeta.eventAddress = appState.planner.location;
+        document.getElementById("cart-event-address").value = appState.planner.location;
+      }
+      appState.cartMeta.eventNotes = `Acara ${appState.planner.eventType} (±${appState.planner.guests} tamu), Tema ${appState.planner.colorTheme}`;
+      document.getElementById("cart-event-notes").value = appState.cartMeta.eventNotes;
+      saveCartToStorage();
+
+      showToast("Rekomendasi acara ditambahkan ke keranjang!");
+      navigateTo("keranjang");
+    }
+
+    function sendPlannerQuoteDirectly() {
+      applyPlannerToCart();
+      generateQuotePreview();
+    }
+
+    // -------------------- GALLERY & FULLSCREEN LIGHTBOX --------------------
+    const GALLERY_CATS = ["Semua", "Pernikahan", "Khitanan", "Pengajian", "Acara outdoor", "Acara indoor", "Dekorasi premium", "Tenda sederhana"];
+    let filteredGalleryItems = [...SITE_CONFIG.gallery];
+
+    function renderGalleryFilters() {
+      const container = document.getElementById("gallery-filter-chips");
+      container.innerHTML = GALLERY_CATS.map(cat => {
+        const active = appState.galleryCategory === cat;
+        return `
+          <button onclick="setGalleryCategory('${cat}')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${
+            active ? "bg-brand-primary text-white shadow-xs" : "bg-white text-stone-600 border border-stone-200"
+          }">
+            ${cat}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function setGalleryCategory(cat) {
+      appState.galleryCategory = cat;
+      renderGalleryFilters();
+      renderGalleryGrid();
+    }
+
+    function renderGalleryGrid() {
+      filteredGalleryItems = appState.galleryCategory === "Semua"
+        ? [...SITE_CONFIG.gallery]
+        : SITE_CONFIG.gallery.filter(g => g.category === appState.galleryCategory);
+
+      const grid = document.getElementById("gallery-masonry-grid");
+      grid.innerHTML = filteredGalleryItems.map((item, idx) => `
+        <div onclick="openLightbox(${idx})" class="break-inside-avoid mb-2.5 bg-white rounded-2xl overflow-hidden border border-stone-200/75 shadow-card cursor-pointer group">
+          <div class="relative overflow-hidden bg-stone-100">
+            <img src="${item.image}" onerror="this.src=FALLBACK_IMG" alt="${item.title}" loading="lazy" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-300" />
+            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-black/65 text-white text-[10px] font-semibold">
+              ${item.category}
+            </span>
+          </div>
+          <div class="p-2.5">
+            <h4 class="font-bold text-xs text-brand-ink line-clamp-1">${item.title}</h4>
+            <p class="text-[11px] text-stone-500 line-clamp-2 mt-0.5 leading-snug">${item.description}</p>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    let touchStartX = 0;
+    function handleTouchStart(e) {
+      touchStartX = e.changedTouches[0].screenX;
+    }
+    function handleTouchEnd(e) {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 45) {
+        if (diff < 0) nextLightbox();
+        else prevLightbox();
+      }
+    }
+
+    function openLightbox(idx) {
+      if (filteredGalleryItems.length === 0) filteredGalleryItems = [...SITE_CONFIG.gallery];
+      appState.lightboxIndex = idx;
+      updateLightboxUI();
+      document.getElementById("gallery-lightbox").classList.remove("hidden");
+      refreshIcons();
+    }
+
+    function updateLightboxUI() {
+      const item = filteredGalleryItems[appState.lightboxIndex];
+      if (!item) return;
+      document.getElementById("lightbox-counter").textContent = `${appState.lightboxIndex + 1} / ${filteredGalleryItems.length}`;
+      document.getElementById("lightbox-img").src = item.image;
+      document.getElementById("lightbox-cat").textContent = item.category;
+      document.getElementById("lightbox-title").textContent = item.title;
+      document.getElementById("lightbox-desc").textContent = item.description;
+    }
+
+    function nextLightbox() {
+      appState.lightboxIndex = (appState.lightboxIndex + 1) % filteredGalleryItems.length;
+      updateLightboxUI();
+    }
+
+    function prevLightbox() {
+      appState.lightboxIndex = (appState.lightboxIndex - 1 + filteredGalleryItems.length) % filteredGalleryItems.length;
+      updateLightboxUI();
+    }
+
+    function closeLightbox() {
+      document.getElementById("gallery-lightbox").classList.add("hidden");
+    }
+
+    function consultFromGallery() {
+      const item = filteredGalleryItems[appState.lightboxIndex];
+      closeLightbox();
+      openConsultModal(`Saya tertarik dengan konsep pemasangan seperti di galeri: "${item.title}" (${item.category}).`);
+    }
+
+    // -------------------- SHOPPING CART & LOCALSTORAGE --------------------
+    function loadCartFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState.cart = parsed.cart || [];
+          appState.cartMeta = { ...appState.cartMeta, ...(parsed.cartMeta || {}) };
+          document.getElementById("cart-customer-name").value = appState.cartMeta.customerName || "";
+          document.getElementById("cart-event-date").value = appState.cartMeta.eventDate || "";
+          document.getElementById("cart-event-address").value = appState.cartMeta.eventAddress || "";
+          document.getElementById("cart-event-notes").value = appState.cartMeta.eventNotes || "";
+        }
+      } catch (e) {
+        console.warn("Gagal membaca localStorage:", e);
+      }
+    }
+
+    function saveCartToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          cart: appState.cart,
+          cartMeta: appState.cartMeta
+        }));
+      } catch (e) {
+        console.warn("Gagal menyimpan localStorage:", e);
+      }
+    }
+
+    function saveCartMeta() {
+      appState.cartMeta.customerName = document.getElementById("cart-customer-name").value;
+      appState.cartMeta.eventDate = document.getElementById("cart-event-date").value;
+      appState.cartMeta.eventAddress = document.getElementById("cart-event-address").value;
+      appState.cartMeta.eventNotes = document.getElementById("cart-event-notes").value;
+      saveCartToStorage();
+    }
+
+    function quickAddToCart(productId) {
+      const p = getProductById(productId);
+      if (!p) return;
+      addItemToCart(productId, p.minQty || 1, p.variants ? p.variants[0] : "Standar", false);
+    }
+
+    function addItemToCart(productId, qty, variant, silent = false) {
+      const existing = appState.cart.find(item => item.productId === productId && item.variant === variant);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        appState.cart.push({ productId, qty, variant });
+      }
+      saveCartToStorage();
+      updateCartBadges();
+      renderCartView();
+      if (!silent) {
+        const p = getProductById(productId);
+        showToast(`${p ? p.name : 'Barang'} ditambahkan ke keranjang`);
+      }
+    }
+
+    function updateCartBadges() {
+      const count = appState.cart.length;
+      const topBadge = document.getElementById("header-cart-badge");
+      const bottomBadge = document.getElementById("bottom-cart-badge");
+
+      [topBadge, bottomBadge].forEach(badge => {
+        if (!badge) return;
+        badge.textContent = count;
+        badge.classList.toggle("hidden", count === 0);
+      });
+    }
+
+    function renderCartView() {
+      const emptyEl = document.getElementById("cart-empty-state");
+      const wrapperEl = document.getElementById("cart-content-wrapper");
+      const clearBtn = document.getElementById("cart-clear-btn");
+
+      if (appState.cart.length === 0) {
+        emptyEl.classList.remove("hidden");
+        wrapperEl.classList.add("hidden");
+        clearBtn.classList.add("hidden");
+        return;
+      }
+
+      emptyEl.classList.add("hidden");
+      wrapperEl.classList.remove("hidden");
+      clearBtn.classList.remove("hidden");
+
+      const listEl = document.getElementById("cart-items-list");
+      let total = 0;
+
+      listEl.innerHTML = appState.cart.map((item, idx) => {
+        const p = getProductById(item.productId);
+        if (!p) return "";
+        const sub = p.price * item.qty;
+        total += sub;
+        return `
+          <div class="bg-white rounded-2xl p-3 border border-stone-200/80 shadow-card flex gap-3">
+            <img src="${p.images[0]}" onerror="this.src=FALLBACK_IMG" alt="${p.name}" class="w-20 h-20 rounded-xl object-cover shrink-0 bg-stone-100" />
+            <div class="flex-1 min-w-0 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <h4 class="font-bold text-xs sm:text-sm text-brand-ink line-clamp-1">${p.name}</h4>
+                  <button onclick="removeCartItem(${idx})" class="text-stone-400 hover:text-red-500 p-0.5" aria-label="Hapus barang">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+                <p class="text-[11px] text-stone-500 truncate">Variasi: ${item.variant}</p>
+                <p class="text-xs font-bold text-brand-primary mt-0.5">${formatRupiah(p.price)} <span class="font-normal text-stone-400">${p.unit}</span></p>
+              </div>
+
+              <div class="flex items-center justify-between pt-2">
+                <div class="flex items-center gap-1.5 bg-stone-100 p-0.5 rounded-lg">
+                  <button onclick="adjustCartQty(${idx}, -1)" class="w-6 h-6 rounded-md bg-white font-bold text-xs shadow-2xs">-</button>
+                  <span class="w-8 text-center text-xs font-bold">${item.qty}</span>
+                  <button onclick="adjustCartQty(${idx}, 1)" class="w-6 h-6 rounded-md bg-brand-primary text-white font-bold text-xs shadow-2xs">+</button>
+                </div>
+                <span class="text-xs font-bold text-brand-ink">${formatRupiah(sub)}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("cart-summary-count").textContent = `${appState.cart.length} jenis barang`;
+      document.getElementById("cart-summary-total").textContent = formatRupiah(total);
+      refreshIcons();
+    }
+
+    function adjustCartQty(idx, delta) {
+      const item = appState.cart[idx];
+      const p = getProductById(item.productId);
+      const step = p && p.unit.includes("m²") ? 6 : 1;
+      item.qty = Math.max(1, item.qty + delta * step);
+      saveCartToStorage();
+      renderCartView();
+    }
+
+    function removeCartItem(idx) {
+      appState.cart.splice(idx, 1);
+      saveCartToStorage();
+      updateCartBadges();
+      renderCartView();
+      showToast("Barang dihapus dari keranjang");
+    }
+
+    function clearCart() {
+      appState.cart = [];
+      saveCartToStorage();
+      updateCartBadges();
+      renderCartView();
+      showToast("Keranjang dikosongkan");
+    }
+
+    // -------------------- WHATSAPP QUOTE & CONSULTATION PREVIEW --------------------
+    let currentWaFormattedMessage = "";
+
+    function openDirectWhatsAppQuick() {
+      const quickMsg = [
+        `Halo *${SITE_CONFIG.business.name}* (Bantarsari, Cilacap),`,
+        `Saya mau konsultasi atau pesan sewa tenda tarub, dekorasi, audio, rigging, / perlengkapan hajatan.`,
+        ``,
+        `• Nama: `,
+        `• Jenis Acara: `,
+        `• Tanggal Acara: `,
+        `• Lokasi Acara: `,
+        `• Kebutuhan: `,
+        ``,
+        `Mohon info ketersediaan jadwal & penawarannya. Terima kasih.`
+      ].join("\n");
+
+      openWaPreviewModal(quickMsg);
+    }
+
+    function generateQuotePreview() {
+      saveCartMeta();
+      const m = appState.cartMeta;
+      let total = 0;
+
+      const itemsLines = appState.cart.map((item, i) => {
+        const p = getProductById(item.productId);
+        if (!p) return "";
+        const sub = p.price * item.qty;
+        total += sub;
+        return `${i + 1}. *${p.name}* (${item.variant})\n   Jumlah: ${item.qty} ${p.unit.replace('/ ', '')} × ${formatRupiah(p.price)} = *${formatRupiah(sub)}*`;
+      }).join("\n");
+
+      const msg = [
+        `Halo *${SITE_CONFIG.business.name}* (Bantarsari, Cilacap),`,
+        `Saya mau konsultasi atau pesan sewa perlengkapan hajatan dengan rincian berikut:`,
+        ``,
+        `*DATA ACARA*`,
+        `• Nama: ${m.customerName || "(Belum diisi)"}`,
+        `• Tanggal Acara: ${m.eventDate || "(Belum ditentukan)"}`,
+        `• Lokasi: ${m.eventAddress || "(Belum diisi)"}`,
+        m.eventNotes ? `• Catatan: ${m.eventNotes}` : null,
+        ``,
+        `*RINCIAN PERLENGKAPAN*`,
+        itemsLines,
+        ``,
+        `*TOTAL ESTIMASI BIAYA: ${formatRupiah(total)}*`,
+        ``,
+        `_Mohon konfirmasi ketersediaan jadwal & harga akhir. Terima kasih._`
+      ].filter(line => line !== null).join("\n");
+
+      openWaPreviewModal(msg);
+    }
+
+    function openConsultModal(prefillNote = "") {
+      if (prefillNote) {
+        document.getElementById("consult-notes").value = prefillNote;
+      }
+      document.getElementById("consult-modal").classList.remove("hidden");
+      refreshIcons();
+    }
+
+    function closeConsultModal(e) {
+      if (!e || e.target.id === "consult-modal") {
+        document.getElementById("consult-modal").classList.add("hidden");
+      }
+    }
+
+    function submitConsultation() {
+      const name = document.getElementById("consult-name").value || "(Calon Pelanggan)";
+      const type = document.getElementById("consult-type").value;
+      const date = document.getElementById("consult-date").value || "(Belum ditentukan)";
+      const guests = document.getElementById("consult-guests").value || "-";
+      const budget = document.getElementById("consult-budget").value || "-";
+      const notes = document.getElementById("consult-notes").value || "-";
+
+      const msg = [
+        `Halo *${SITE_CONFIG.business.name}* (Bantarsari, Cilacap),`,
+        `Saya mau konsultasi atau pesan penyewaan tenda & perlengkapan acara:`,
+        ``,
+        `• Nama: ${name}`,
+        `• Jenis Acara: ${type}`,
+        `• Tanggal Acara: ${date}`,
+        `• Perkiraan Tamu: ${guests}`,
+        `• Estimasi Anggaran: ${budget}`,
+        `• Lokasi & Kebutuhan: ${notes}`,
+        ``,
+        `Mohon rekomendasi paket & ketersediaannya. Terima kasih.`
+      ].join("\n");
+
+      closeConsultModal();
+      openWaPreviewModal(msg);
+    }
+
+    function openWaPreviewModal(messageText) {
+      currentWaFormattedMessage = messageText;
+      document.getElementById("wa-message-text").textContent = messageText;
+
+      const hasLiveNumber = SITE_CONFIG.business.whatsappNumber && SITE_CONFIG.business.whatsappNumber.trim().length > 5;
+      document.getElementById("wa-demo-notice").classList.toggle("hidden", hasLiveNumber);
+      document.getElementById("wa-direct-label").textContent = hasLiveNumber ? "Kirim ke WhatsApp" : "Simulasi Terkirim";
+
+      document.getElementById("wa-preview-modal").classList.remove("hidden");
+      refreshIcons();
+    }
+
+    function closeWaPreview(e) {
+      if (!e || e.target.id === "wa-preview-modal") {
+        document.getElementById("wa-preview-modal").classList.add("hidden");
+      }
+    }
+
+    function copyWaMessage() {
+      const textarea = document.createElement("textarea");
+      textarea.value = currentWaFormattedMessage;
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast("Pesan WhatsApp berhasil disalin!");
+      } catch (err) {
+        showToast("Gagal menyalin teks");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function openRealWhatsAppIfConfigured() {
+      const phone = SITE_CONFIG.business.whatsappNumber ? SITE_CONFIG.business.whatsappNumber.replace(/\D/g, "") : "";
+      if (phone.length > 5) {
+        const url = `https://wa.me/${phone}?text=${encodeURIComponent(currentWaFormattedMessage)}`;
+        window.open(url, "_blank", "noopener,noreferrer");
+      } else {
+        closeWaPreview();
+        showToast("Simulasi selesai! Pesan siap digunakan saat nomor aktif.");
+      }
+    }
+
+    // Boot application on DOM ready
+    window.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>
